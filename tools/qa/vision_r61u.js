@@ -244,15 +244,41 @@ function judgeMap(got, row, want, otherPresentHere) {
     ok(!inParts, row.event_id + "／" + PP.get(row.person_id).name + "：不入「亲至且在世」（personParts）");
   }
   /* 构造交会：取一「不在」且有落点之一级行，页内为另一主角补一「亲至」行于同事；正确之谓词下不得出该事之同场 */
-  const cRow = absProto.find(l => EV.get(l.event_id).place_id);
-  const partner = cRow && [...PROTO].sort().find(q => q !== cRow.person_id && !EP.some(l => l.person_id === q && l.event_id === cRow.event_id));
+  /* 〔r63 门之修·三法之「另路求之」〕（team/round61_prompts.md §二百十二 一5；2026-12-13）
+   *   原断照录（eb4e1aa 至 083a27a）：
+   *     const cRow = absProto.find(l => EV.get(l.event_id).place_id);
+   *     const partner = cRow && [...PROTO].sort().find(q => q !== cRow.person_id && !EP.some(l => l.person_id === q && l.event_id === cRow.event_id));
+   *   错误史：原法取「一级之 id 字典序居首而未挂其事者」为伴，不问其人于其事之年在世否。页内 personParts 之义是「亲至**且在世**」
+   *     （卒后、未生之事不入），故伴若于其事之年已卒或未生，所补之「亲至」行无论谓词新旧俱不入 personParts——
+   *     正验之「不出同场」空转而绿，反证④ 之「旧谓词下须出同场」不得红，门自检出错（exit 2）。
+   *     · eb4e1aa（2026-10-14，本门初立）至 4c57411 之前：居首者 P_BAOSHUYA（鲍叔牙，生卒俱空，不受在世之限），构造成立，反证④ 红；
+   *     · 4c57411（2026-10-24，r62-V 甲段升哀姜等四人为一级）起：居首者易为 P_AIJIANG（哀姜，卒前660），其事 E285 在前492——
+   *       伴已卒 168 年，构造之前提不成，反证④ 自此不红；ab90baa（生产）、083a27a 同。
+   *     其由在门之构造（择伴之法系于名次、未立在世之前提），不在 site/：页内之判未变，孔子 E285「不在」之显无误。
+   *   今法：「于其事之年在世」由 people.json 之生卒**另路求之**（独立书之，不取 app.js）——卒年非空而事在其后、生年非空而事在其前者为不在世，
+   *     生卒空者不设限（与 conventions「亲至且在世」之口径同）；cRow 与伴俱须在世。伴之择：生卒俱明而其事之年在其间者居先（正面可证在世），
+   *     次乃生卒有空者，各按 id 序。判不放宽：正验仍断「同场数＝0」，反证④ 仍断「旧谓词下同场数＞0」；另立门自检「原法之伴」之在世以留痕。 */
+  const aliveAt = (pid, year) => { const p = PP.get(pid) || {}; return !(p.death_year_bce != null && year > p.death_year_bce) && !(p.birth_year_bce != null && year < p.birth_year_bce); };
+  const spanKnown = (pid) => { const p = PP.get(pid) || {}; return p.birth_year_bce != null && p.death_year_bce != null; };
+  const lifeStr = (pid) => { const p = PP.get(pid) || {}; const f = (y) => y == null ? "空" : "前" + (-y); return "生" + f(p.birth_year_bce) + "／卒" + f(p.death_year_bce); };
+  const cRow = absProto.find(l => EV.get(l.event_id).place_id && aliveAt(l.person_id, EV.get(l.event_id).year_bce));
+  const cYear = cRow && EV.get(cRow.event_id).year_bce;
+  const unhung = cRow ? [...PROTO].sort().filter(q => q !== cRow.person_id && !EP.some(l => l.person_id === q && l.event_id === cRow.event_id)) : [];
+  const partnerOld = unhung[0];   // 原法之伴（只留痕，不用于判）
+  const cand = unhung.filter(q => aliveAt(q, cYear));
+  const partner = cand.find(spanKnown) || cand[0];
+  if (cRow) {
+    console.log("  构造交会之样本：" + cRow.event_id + "（前" + (-cYear) + "）／" + PP.get(cRow.person_id).name + "（" + lifeStr(cRow.person_id) + "）；未挂其事之一级 " + unhung.length + " 人，其年在世者 " + cand.length + " 人（生卒另路自 people.json）");
+    if (partnerOld) console.log("  原法之伴（id 序居首）：" + partnerOld + " " + PP.get(partnerOld).name + "（" + lifeStr(partnerOld) + "）——其年" + (aliveAt(partnerOld, cYear) ? "在世" : "不在世，所补之行不入 personParts，构造空转（此即 4c57411 起反证④ 不红之由）"));
+    if (partner) console.log("  今法之伴：" + partner + " " + PP.get(partner).name + "（" + lifeStr(partner) + "，" + (spanKnown(partner) ? "生卒俱明、其年在其间" : "生卒有空、不设限") + "）");
+  }
   const meetProbe = (pgx) => pgx.evaluate(({ a, b, eid }) => {
     DATA.event_people.push({ event_id: eid, person_id: b, presence: "亲至", role_in_event: "〔门之构造〕" });
     try { return detectMeetings(a, b).filter(m => m.level === "a" && m.ea.id === eid).length; }
     finally { DATA.event_people.pop(); }
   }, { a: cRow.person_id, b: partner, eid: cRow.event_id });
   if (cRow && partner) ok(await meetProbe(pg) === 0, "构造：" + PP.get(partner).name + " 亲至 " + cRow.event_id + " → 与「不在」之 " + PP.get(cRow.person_id).name + " 不出同场");
-  else selfcheck(false, "构造交会之样本可得");
+  else selfcheck(false, "构造交会之样本可得（须有「不在」而有落点、其年在世之一级行，及未挂其事而其年在世之另一一级）");
 
   /* ================= §五 二级关系详情 ================= */
   console.log("\n§五 二级关系详情「所系之事」（" + absSec.length + " 行）");
@@ -314,7 +340,7 @@ function judgeMap(got, row, want, otherPresentHere) {
     await go("#/", null); await inject(pg);
     const r4a = await pg.evaluate(({ pid, eid }) => personParts(pid).some(e => e.id === eid), { pid: row.person_id, eid: row.event_id });
     selfcheck(r4a === true, "反证④ personParts 当场含 E285（不入之判当场红）");
-    if (cRow && partner) selfcheck(await meetProbe(pg) > 0, "反证④ 构造交会当场出同场（交会之判当场红）");
+    if (cRow && partner) { const n4 = await meetProbe(pg); selfcheck(n4 > 0, "反证④ 构造交会当场出同场（交会之判当场红）", "旧谓词下 " + PP.get(partner).name + "—" + PP.get(cRow.person_id).name + " 于 " + cRow.event_id + " 同场 " + n4 + " 条（＞0＝已红）"); }
   }
 
   selfcheck(errs.length === 0, "页面无抛错", errs.slice(0, 3).join(" | "));

@@ -123,6 +123,27 @@ const ROLE_R52 = roleScan(JSON.parse(execFileSync("git", ["show", ROLE_R52_REF +
 const SX_N = ROLE_SCAN.sx, CHUWU_LEN = ROLE_SCAN.longest ? ROLE_SCAN.longest.len : null;
 const ROLE_GATE = 60;   // 胶囊门槛（§一 CASES 以 60 字不分、61 字分钉住其界，故『分否』可自长度另路推出）
 const BT_PAIR = /`[^`]+`/g, STAR_PAIR = /\*\*[^*]+\*\*/g;
+/* ---- r63 门之修（team/round61_prompts.md §二百十二 一3，2026-12-13）：§四 剔出零影响对读之集＝「对照版与今版 role 不同之行」 ----
+ *   对照版数据之所自：本门之「旧版整站」源端即 `OLD_REF`（ae3e800）之 site/ 全取，其 event_people 于 §三之二 已钉 694 行——
+ *   故对照版之 role 取 `git show OLD_REF:site/data/event_people.json`，今版取 site/data/event_people.json，二版俱 Node 端读文件、不取被测页。
+ *   〔原断照录〕083a27a（Skipper，r63 合入改写）：
+ *     const SX_LONG = new Set(EP.filter(l => l.person_id === "P_SHUXIANG" && (l.role_in_event || "").length > ROLE_GATE).map(l => l.event_id));
+ *   其弊：集随「凡逾 60 字」而扩——日后他行逾门槛（无论其由）即默然出对读之范围。今集只随「二版 role 不同」而定，逐行印名与二版之长；
+ *   Skipper 之「断其确逾」照留：剔出之行今版 role 须确逾门槛、且新版确出卡内一节（不同而未逾者当场红，不默然剔）。
+ *   今版有而对照版无之行（新增之挂链）不在「不同」之列——无对照之 role 可言，照留对读之内，另印其名。 */
+const EP_OLDREF = JSON.parse(gitShow("site/data/event_people.json").toString("utf8"));
+function roleDiffRows(oldEp, curEp, pid) {
+  const om = new Map(oldEp.filter(l => l.person_id === pid).map(l => [l.event_id, l.role_in_event || ""]));
+  const diff = [], added = [];
+  for (const l of curEp) {
+    if (l.person_id !== pid) continue;
+    const cur = l.role_in_event || "";
+    if (!om.has(l.event_id)) added.push(l.event_id);
+    else if (om.get(l.event_id) !== cur) diff.push({ eid: l.event_id, oldLen: om.get(l.event_id).length, curLen: cur.length });
+  }
+  return { diff, added };
+}
+const SX_ROLE = roleDiffRows(EP_OLDREF, EP, "P_SHUXIANG");
 
 /* ---------- 页面内：全库 694 行逐行经生产之 roleParts()／mdBoldFrag() 渲出 ----------
  * 不靠逐人逐卡展开——那既慢又必漏；直调生产函数覆盖面反而是全的。 */
@@ -443,16 +464,43 @@ const DRIVE_CHUWU = `(pid) => { state.person = pid; renderTimeline(); return tru
     }
     return out;
   }`;
+  const SX_DIFF = new Set(SX_ROLE.diff.map(d => d.eid));
+  console.log("  · 剔出对读之集（对照版 " + OLD_REF + " 与今版 role 不同之行，二版 json 另路求之）：" + (SX_ROLE.diff.length ? SX_ROLE.diff.map(d => d.eid + "（" + d.oldLen + "→" + d.curLen + " 字）").join("、") : "无")
+    + "；今版新增而对照版无者：" + (SX_ROLE.added.length ? SX_ROLE.added.join("、") + "（留对读之内）" : "无"));
+  let SX_PROBE = null;   // 反证所用之行：role 二版未变而本短者
+  { /* 〔反证〕集不随「逾 60」而扩：(i) 令一 role 未变之行于二版同作逾门槛之长文（未变而逾）→ 新法不得剔之，而原法（凡逾 ROLE_GATE）会剔；
+     *          (ii) 令同一行今版多一字而仍短（变而未逾）→ 新法须剔之（集随「不同」而定，测具咬得住）。俱以假 json 施于同一 roleDiffRows。 */
+    const probe = EP.find(l => l.person_id === "P_SHUXIANG" && !SX_DIFF.has(l.event_id) && !SX_ROLE.added.includes(l.event_id) && (l.role_in_event || "").length > 0 && (l.role_in_event || "").length < ROLE_GATE);
+    if (!probe) { console.log("  ⚠ 〔门自检〕叔向无「role 未变而本短」之行可作反证之样——本门自身出错（exit 2）"); process.exitCode = 2; }
+    else {
+      SX_PROBE = probe.event_id;
+      const longV = "长".repeat(ROLE_GATE + 1);
+      const swap = (ep, v) => ep.map(l => (l.person_id === "P_SHUXIANG" && l.event_id === probe.event_id) ? Object.assign({}, l, { role_in_event: v }) : l);
+      const fOld = swap(EP_OLDREF, longV), fCur = swap(EP, longV);
+      const setNew = new Set(roleDiffRows(fOld, fCur, "P_SHUXIANG").diff.map(d => d.eid));
+      const setLegacy = new Set(fCur.filter(l => l.person_id === "P_SHUXIANG" && (l.role_in_event || "").length > ROLE_GATE).map(l => l.event_id));
+      const p1 = !setNew.has(probe.event_id) && setLegacy.has(probe.event_id) && setNew.size === SX_DIFF.size;
+      const setNew2 = new Set(roleDiffRows(EP_OLDREF, swap(EP, probe.role_in_event + "字"), "P_SHUXIANG").diff.map(d => d.eid));
+      const p2 = setNew2.has(probe.event_id) && (probe.role_in_event + "字").length <= ROLE_GATE;
+      ok(p1, "〔反证 i〕假令 " + probe.event_id + " 之 role 二版同作 " + (ROLE_GATE + 1) + " 字（未变而逾门槛）→ 新集不剔之、集之大小不变；原法（凡逾 " + ROLE_GATE + " 字）则剔之", "新集［" + [...setNew].join(",") + "］／原法之集［" + [...setLegacy].join(",") + "］");
+      ok(p2, "〔反证 ii〕假令 " + probe.event_id + " 今版多一字而仍不逾门槛（变而未逾）→ 新集须剔之（集随「不同」而定，不随长度）", "新集［" + [...setNew2].join(",") + "］");
+      if (!p1 || !p2) process.exitCode = 2;
+    }
+  }
   for (const [np, op, W] of [[n1440.p, o1440.p, 1440], [n375.p, o375.p, 375]]) {
     await goPerson(np, NEW, "P_SHUXIANG"); await goPerson(op, OLD, "P_SHUXIANG");
     const aAll = await op.evaluate(eval("(" + grab + ")"));
     const bAll = await np.evaluate(eval("(" + grab + ")"));
-    /* 〔r63 合入改写·三法之「另路求之」〕叔向「零影响」之前提是其 role 皆不逾胶囊门槛（本短）。r63-C 修正备料给 E271 叔向 role 首句加可独立之短语
+    /* 〔r63 合入改写·三法之「另路求之」〕（Skipper，083a27a）叔向「零影响」之前提是其 role 皆不逾胶囊门槛（本短）。r63-C 修正备料给 E271 叔向 role 首句加可独立之短语
      *   （裁二百七十 三7／§二百零八 四6，C 出界四行准），其 role 由 <60 字增至 99 字，逾 ROLE_GATE=60，新版依本件（r52）之治合当分（roleParts）——此非回归而是本件之治所及。
-     *   故零影响之对读限于「role 不逾门槛」之行；逾门槛者由 json 另路求出（SX_LONG），并断其确逾（不默然剔名）；原按九行之断照录于上、今按短行之集。 */
-    const SX_LONG = new Set(EP.filter(l => l.person_id === "P_SHUXIANG" && (l.role_in_event || "").length > ROLE_GATE).map(l => l.event_id));
-    const a = aAll.filter(x => !SX_LONG.has(x.eid)), b = bAll.filter(x => !SX_LONG.has(x.eid));
-    ok(SX_LONG.size === aAll.length - a.length && [...SX_LONG].every(e => aAll.some(x => x.eid === e)), W + "px：叔向逾门槛（role＞" + ROLE_GATE + " 字）之行由 json 另路求出，计 " + SX_LONG.size + " 行（" + [...SX_LONG].join("、") + "），且皆在页上；其余行入零影响对读", a.length + " 行对读");
+     *   原按九行之断照录于上。
+     * 〔r63 门之修〕（§二百十二 一3）剔出之集改取「对照版与今版 role 不同之行」（SX_DIFF，见门头 roleDiffRows），不取「凡逾 60 字」；
+     *   并断：集中之行皆在页上、今版 role 确逾门槛、新版确出卡内「所任之役」一节（即其出对读之由确是本件之治所及）。 */
+    const a = aAll.filter(x => !SX_DIFF.has(x.eid)), b = bAll.filter(x => !SX_DIFF.has(x.eid));
+    const sxOut = SX_ROLE.diff.map(d => ({ eid: d.eid, onPage: aAll.some(x => x.eid === d.eid), over: d.curLen > ROLE_GATE, note: (bAll.find(x => x.eid === d.eid) || {}).hasNote === true }));
+    ok(SX_DIFF.size === aAll.length - a.length && sxOut.every(r => r.onPage && r.over && r.note),
+      W + "px：剔出对读之集＝对照版（" + OLD_REF + "）与今版 role 不同之行，计 " + SX_DIFF.size + " 行（" + (SX_ROLE.diff.map(d => d.eid + " " + d.oldLen + "→" + d.curLen + " 字").join("、") || "无") + "）；皆在页上、今版确逾门槛（＞" + ROLE_GATE + " 字）、新版确出卡内一节；其余行入零影响对读",
+      a.length + " 行对读" + (sxOut.some(r => !(r.onPage && r.over && r.note)) ? "；★ 不合：" + JSON.stringify(sxOut.filter(r => !(r.onPage && r.over && r.note))) : ""));
     ok(aAll.length === SX_N && bAll.length === SX_N, W + "px：叔向两版各 " + SX_N + " 卡（期望另路自 event_people.json；旧写死 9）", a.length + " / " + b.length);
     /* ★ r61-Q 校基线·二项期望差异（裁二百二十五 ①，2026-10-13；先查明差在何处，不放判据）
      *   本条原断言『叔向 9 行胶囊与卡体 outerHTML 逐位相同』。今实测 9 卡中 4 卡（E206／E210／E221／E271）卡体不同，
@@ -518,11 +566,26 @@ const DRIVE_CHUWU = `(pid) => { state.person = pid; renderTimeline(); return tru
        *   今断：「两版盒矩形有差之行之集 ＝ 旧版此宽溢出之行之集」——二集俱于**同一跑、同一份数据**量得
        *   （一为新旧二页盒矩形之比，一为旧版页上 MEASURE 之溢出量），异路而互证；不系叔向之行数，且比「8 或 9」更严
        *   （差须恰落溢出之行，不多不少）。并断旧版溢出之集非空（否则二空集相等即空转）。 */
-      const oldOverIds = (await op.evaluate(eval("(" + MEASURE + ")"))).filter(r => r.over > 0.5 && !SX_LONG.has(r.eid)).map(r => r.eid).sort(); /* r63：逾门槛之行（E271）不入零影响对读，亦自溢出之集同剔，二集同范围 */
+      const oldOverIds = (await op.evaluate(eval("(" + MEASURE + ")"))).filter(r => r.over > 0.5 && !SX_DIFF.has(r.eid)).map(r => r.eid).sort(); /* r63：剔出对读之行（SX_DIFF，今 E271）亦自溢出之集同剔，二集同范围 */
       const diffIds = rectDiff.map(x => x.eid).sort();
       ok(oldOverIds.length > 0 && JSON.stringify(diffIds) === JSON.stringify(oldOverIds),
         "375px：叔向两版盒矩形有差之行之集＝旧版此宽溢出之行之集（同一跑量得；此差即甲之治，不是回归；DOM 仍逐位相同，上条已断）",
         "有差 " + diffIds.length + " 行［" + diffIds.join(",") + "］／旧版溢出 " + oldOverIds.length + " 行［" + oldOverIds.join(",") + "］");
+    }
+    if (SX_PROBE) { /* 〔反证 iii·页上〕假令 SX_PROBE 之 role 逾门槛而二版未变（页内 DATA 改其值、生产 renderTimeline 重渲；事毕复原再渲）：
+       *   其行不在 SX_DIFF（集由二版 json 定，不随长度），仍在对读之内——上文「一律不出卡内一节」之判须当场红。证逾门槛之行不复默然出范围。 */
+      const setRole = `(arg) => { const l = DATA.event_people.find(x => x.person_id === "P_SHUXIANG" && x.event_id === arg.eid); const keep = l.role_in_event; l.role_in_event = arg.v == null ? "长".repeat(arg.n) : arg.v; renderTimeline(); return keep; }`;
+      const keep = await np.evaluate(eval("(" + setRole + ")"), { eid: SX_PROBE, v: null, n: ROLE_GATE + 1 });
+      await np.waitForTimeout(200);
+      const bFake = (await np.evaluate(eval("(" + grab + ")"))).filter(x => !SX_DIFF.has(x.eid));
+      await np.evaluate(eval("(" + setRole + ")"), { eid: SX_PROBE, v: keep, n: 0 });
+      await np.waitForTimeout(200);
+      const bBack = (await np.evaluate(eval("(" + grab + ")"))).filter(x => !SX_DIFF.has(x.eid));
+      const red = bFake.some(x => x.eid === SX_PROBE) && !bFake.every(x => !x.hasNote) && bFake.filter(x => x.hasNote).every(x => x.eid === SX_PROBE);
+      const restored = JSON.stringify(bBack.map(x => [x.eid, x.chipHTML, x.hasNote])) === JSON.stringify(b.map(x => [x.eid, x.chipHTML, x.hasNote]));
+      ok(red && restored, W + "px：〔反证 iii〕页内令 " + SX_PROBE + " 之 role 作 " + (ROLE_GATE + 1) + " 字（未变而逾门槛）→ 其行仍在对读之内，「不出卡内一节」之判当场红；复原后与前逐位同",
+        "对读内出卡内一节者［" + bFake.filter(x => x.hasNote).map(x => x.eid).join(",") + "］（非空＝已红）；复原 " + restored);
+      if (!red || !restored) process.exitCode = 2;
     }
   }
 
