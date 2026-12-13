@@ -226,8 +226,16 @@ const OK = (c, t) => { if (!c) nFail++; say((c ? "  [OK]   " : "  [FAIL] ") + t)
     say("    无地望明细：" + (m.list.join(" | ") || "（空）"));
     say("    未定位地点侧栏：" + (m.nocoord.join(" | ") || "（空）"));
     say("    轨迹序号数：" + m.trajN + "；状态行：" + m.status.slice(0, 120));
-    OK(/^1 条事件无地望/.test(m.sum), nm + " 无地望计数为 1 条");
-    OK(m.list.length === 1 && /吴许越成/.test(m.list[0]), nm + " 之无地望一条实指 E246「吴许越成」：" + (m.list[0] || ""));
+    /* 〔r63 合入改写·三法之「另路求之」〕原写死「1 条、实指 E246」随 r63 落点从阙（E248、E253、E272、E267 置空）而红；
+     * 今由 site/data 另路求其应有之数与名：该人所挂之目中，无落点或落点无坐标者（与页面「无地望」同义），取其题。
+     * 断言仍是全等（计数相等、逐题相符、无多无少），未放宽；原二断照录：OK(/^1 条事件无地望/…)；OK(m.list.length === 1 && /吴许越成/…)。 */
+    const expNoGeo = (() => {
+      const evm = Object.fromEntries(RJ("events").map(e => [e.id, e])), plm = Object.fromEntries(RJ("places").map(x => [x.id, x]));
+      const ids = [...new Set(RJ("event_people").filter(r => r.person_id === pid).map(r => r.event_id))];
+      return ids.map(i => evm[i]).filter(e => e && !(e.place_id && plm[e.place_id] && plm[e.place_id].lat !== "" && plm[e.place_id].lat != null && plm[e.place_id].lng !== "" && plm[e.place_id].lng != null)).map(e => e.title);
+    })();
+    OK(new RegExp("^" + expNoGeo.length + " 条事件无地望").test(m.sum), nm + " 无地望计数为 " + expNoGeo.length + " 条（另路由数据求之）");
+    OK(m.list.length === expNoGeo.length && expNoGeo.every(t => m.list.some(x => x.includes(t))) && expNoGeo.some(t => /吴许越成/.test(t)), nm + " 之无地望诸条逐题实指（含 E246「吴许越成」）：" + expNoGeo.join("；"));
     OK(!m.nocoord.some(x => /甬东/.test(x)), nm + " 之「未定位地点」侧栏**不含**甬东（全库无事目落其上，裁定 4）");
     await p.screenshot({ path: path.join(OUT, "r28_06_map_" + pid + ".png"), fullPage: false });
   }

@@ -18,7 +18,19 @@ function srv(root) { return new Promise((res, rej) => { const s = http.createSer
   p.on("pageerror", e => errs.push(e.message));
 
   // 1) 夏姬地图播放实跑（2 站是最小可播，须真的动起来并能收）
-  await p.goto(origin + "/#/p/P_XIAJI/map", { waitUntil: "load" }); await p.waitForTimeout(700);
+  /* 〔r63 合入改写·三法之「另路求之」〕原写死夏姬为「2 站最小可播」；r63 合入后夏姬可落图亲至地 2→1（E181 落点从阙，裁二百七十 二7），
+   * 一站不可播（#btn-play 置 disabled hidden），本补测之前提遂失。今由 site/data 另路求「可落图亲至地恰 2 之一级」之首位为播放主，所验仍是「2 站最小可播」。 */
+  const PLAY_PID = (() => {
+    const R = (n) => JSON.parse(fs.readFileSync(path.join(SITE_DIR, "data", n + ".json"), "utf8"));
+    const ev = Object.fromEntries(R("events").map(e => [e.id, e])), pl = Object.fromEntries(R("places").map(x => [x.id, x])), ep = R("event_people");
+    for (const pp of R("people").filter(x => Number(x.is_protagonist) === 1)) {
+      const st = new Set(ep.filter(r => r.person_id === pp.id && (r.presence === "亲至" || !r.presence)).map(r => ev[r.event_id] && ev[r.event_id].place_id).filter(i => i && pl[i] && pl[i].lat !== "" && pl[i].lat != null && pl[i].lng !== "" && pl[i].lng != null));
+      if (st.size === 2) return pp.id;
+    }
+    throw new Error("无可落图亲至地恰 2 之一级，最小可播之补测无主");
+  })();
+  console.log("播放主（另路求得，可落图亲至地恰 2）：" + PLAY_PID);
+  await p.goto(origin + "/#/p/" + PLAY_PID + "/map", { waitUntil: "load" }); await p.waitForTimeout(700);
   const snap = () => p.evaluate(() => {
     const m = document.querySelector("#map-canvas .play-marker, #map-canvas circle.marker, #map-canvas .pm");
     const cap = document.querySelector("#play-caption");

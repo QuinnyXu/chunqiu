@@ -1664,5 +1664,19 @@
     "lng": null,
     "coord_certainty": null,
     "coord_basis": "**本件无从核**——本库地望优先序之首二位（谭其骧《中国历史地图集》、杨伯峻《春秋左传注》）本件均未取得纸本，故 `lat`／`lng`／`coord_certainty` 三栏一并留空（照 `L_HENGYONG` r61-G、`L_KUI` r62-O 之例；裁二百四十一 五4「立行而坐标留空」）。**三栏留空是判断，不是遗漏**；「本件无从核」不得读作「查无落点」。候站长纸本回填（r62-R 地望之单）。"
+  },
+  {
+    "id": "L_CHENGYING",
+    "ancient_name": "城颍",
+    "state": "郑",
+    "modern_location": "今地本件未核（待回填，见 coord_basis）",
+    "place_type": "城邑",
+    "certainty": "medium",
+    "description": "《左传·隐公元年》「遂寘姜氏于城潁」——郑庄公克段之后置母之地，隧而相见之事系于此（`E455`）。经传书其名，国属郑。【地望之单】r63-A 续（2026-10-30）立，据裁二百七十 一3、四。",
+    "source_ids": "Z018",
+    "lat": null,
+    "lng": null,
+    "coord_certainty": null,
+    "coord_basis": "**本件无从核**——谭其骧《中国历史地图集》、杨伯峻《春秋左传注》本件均未取得纸本，`lat`／`lng`／`coord_certainty` 三栏留空（照 `L_TIE`、`L_HENGYONG` 之例；裁二百四十一 五4「立行而坐标留空」）。候站长纸本回填（`team/diwang_backfill_r62.md` R63-1：杨注隐公元年「城潁」之注页码与今地、谭图郑宋卫幅有无标）。三栏留空是判断，不是遗漏。"
   }
 ]

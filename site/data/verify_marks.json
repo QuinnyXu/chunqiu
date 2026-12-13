@@ -1837,6 +1837,18 @@
     ]
   },
   {
+    "table": "places",
+    "row_id": "L_CHENGYING",
+    "col": "coord_basis",
+    "offset": 0,
+    "status": [
+      {
+        "name": "本轮无从核",
+        "negated": false
+      }
+    ]
+  },
+  {
     "table": "sources",
     "row_id": "Z009",
     "col": "notes",
@@ -4549,6 +4561,13 @@
   {
     "table": "passages",
     "row_id": "Q127",
+    "col": "modern_note",
+    "offset": 0,
+    "status": []
+  },
+  {
+    "table": "passages",
+    "row_id": "Q150",
     "col": "modern_note",
     "offset": 0,
     "status": []
@@ -9122,6 +9141,13 @@
   },
   {
     "table": "people",
+    "row_id": "P_JIZHONG",
+    "col": "notes",
+    "offset": 0,
+    "status": []
+  },
+  {
+    "table": "people",
     "row_id": "P_YUFU",
     "col": "notes",
     "offset": 0,
@@ -9423,6 +9449,13 @@
   },
   {
     "table": "people",
+    "row_id": "P_SHOUMENG",
+    "col": "notes",
+    "offset": 0,
+    "status": []
+  },
+  {
+    "table": "people",
     "row_id": "P_KONGZI",
     "col": "notes",
     "offset": 0,
@@ -9498,6 +9531,25 @@
   },
   {
     "table": "people",
+    "row_id": "P_HELU",
+    "col": "notes",
+    "offset": 789,
+    "status": []
+  },
+  {
+    "table": "people",
+    "row_id": "P_JIZHA",
+    "col": "notes",
+    "offset": 442,
+    "status": [
+      {
+        "name": "未见",
+        "negated": false
+      }
+    ]
+  },
+  {
+    "table": "people",
     "row_id": "P_WULIAO",
     "col": "notes",
     "offset": 193,
@@ -9507,6 +9559,20 @@
         "negated": false
       }
     ]
+  },
+  {
+    "table": "people",
+    "row_id": "P_WULIAO",
+    "col": "notes",
+    "offset": 389,
+    "status": []
+  },
+  {
+    "table": "people",
+    "row_id": "P_ZHUANZHU",
+    "col": "notes",
+    "offset": 311,
+    "status": []
   },
   {
     "table": "people",
@@ -9546,6 +9612,25 @@
         "name": "电子本转引",
         "negated": false
       },
+      {
+        "name": "转引",
+        "negated": false
+      }
+    ]
+  },
+  {
+    "table": "people",
+    "row_id": "P_GOUJIAN",
+    "col": "notes",
+    "offset": 1308,
+    "status": []
+  },
+  {
+    "table": "people",
+    "row_id": "P_GOUJIAN",
+    "col": "notes",
+    "offset": 1660,
+    "status": [
       {
         "name": "转引",
         "negated": false
@@ -9637,6 +9722,13 @@
   },
   {
     "table": "people",
+    "row_id": "P_WANGSUNLUO",
+    "col": "notes",
+    "offset": 456,
+    "status": []
+  },
+  {
+    "table": "people",
     "row_id": "P_FANLI",
     "col": "notes",
     "offset": 206,
@@ -9662,6 +9754,13 @@
         "negated": false
       }
     ]
+  },
+  {
+    "table": "people",
+    "row_id": "P_WENZHONG",
+    "col": "notes",
+    "offset": 644,
+    "status": []
   },
   {
     "table": "people",
@@ -10472,7 +10571,56 @@
   },
   {
     "table": "events",
+    "row_id": "E007",
+    "col": "summary",
+    "offset": 0,
+    "status": []
+  },
+  {
+    "table": "events",
+    "row_id": "E008",
+    "col": "summary",
+    "offset": 0,
+    "status": []
+  },
+  {
+    "table": "events",
     "row_id": "E018",
+    "col": "summary",
+    "offset": 0,
+    "status": []
+  },
+  {
+    "table": "events",
+    "row_id": "E023",
+    "col": "summary",
+    "offset": 0,
+    "status": []
+  },
+  {
+    "table": "events",
+    "row_id": "E024",
+    "col": "summary",
+    "offset": 0,
+    "status": []
+  },
+  {
+    "table": "events",
+    "row_id": "E037",
+    "col": "summary",
+    "offset": 0,
+    "status": []
+  },
+  {
+    "table": "events",
+    "row_id": "E038",
+    "col": "summary",
+    "offset": 0,
+    "status": []
+  },
+  {
+    "table": "events",
+    "row_id": "E039",
     "col": "summary",
     "offset": 0,
     "status": []
@@ -10646,6 +10794,13 @@
   },
   {
     "table": "events",
+    "row_id": "E090",
+    "col": "summary",
+    "offset": 0,
+    "status": []
+  },
+  {
+    "table": "events",
     "row_id": "E091",
     "col": "summary",
     "offset": 0,
@@ -10674,6 +10829,90 @@
   },
   {
     "table": "events",
+    "row_id": "E102",
+    "col": "summary",
+    "offset": 0,
+    "status": []
+  },
+  {
+    "table": "events",
+    "row_id": "E110",
+    "col": "summary",
+    "offset": 0,
+    "status": []
+  },
+  {
+    "table": "events",
+    "row_id": "E127",
+    "col": "summary",
+    "offset": 0,
+    "status": []
+  },
+  {
+    "table": "events",
+    "row_id": "E135",
+    "col": "summary",
+    "offset": 0,
+    "status": []
+  },
+  {
+    "table": "events",
+    "row_id": "E149",
+    "col": "summary",
+    "offset": 0,
+    "status": []
+  },
+  {
+    "table": "events",
+    "row_id": "E177",
+    "col": "summary",
+    "offset": 0,
+    "status": []
+  },
+  {
+    "table": "events",
+    "row_id": "E181",
+    "col": "summary",
+    "offset": 0,
+    "status": []
+  },
+  {
+    "table": "events",
+    "row_id": "E188",
+    "col": "summary",
+    "offset": 0,
+    "status": []
+  },
+  {
+    "table": "events",
+    "row_id": "E191",
+    "col": "summary",
+    "offset": 0,
+    "status": []
+  },
+  {
+    "table": "events",
+    "row_id": "E193",
+    "col": "summary",
+    "offset": 0,
+    "status": []
+  },
+  {
+    "table": "events",
+    "row_id": "E196",
+    "col": "summary",
+    "offset": 0,
+    "status": []
+  },
+  {
+    "table": "events",
+    "row_id": "E222",
+    "col": "summary",
+    "offset": 236,
+    "status": []
+  },
+  {
+    "table": "events",
     "row_id": "E225",
     "col": "summary",
     "offset": 209,
@@ -10683,6 +10922,27 @@
         "negated": false
       }
     ]
+  },
+  {
+    "table": "events",
+    "row_id": "E225",
+    "col": "summary",
+    "offset": 975,
+    "status": []
+  },
+  {
+    "table": "events",
+    "row_id": "E226",
+    "col": "summary",
+    "offset": 0,
+    "status": []
+  },
+  {
+    "table": "events",
+    "row_id": "E227",
+    "col": "summary",
+    "offset": 367,
+    "status": []
   },
   {
     "table": "events",
@@ -10738,6 +10998,13 @@
   },
   {
     "table": "events",
+    "row_id": "E248",
+    "col": "summary",
+    "offset": 0,
+    "status": []
+  },
+  {
+    "table": "events",
     "row_id": "E251",
     "col": "summary",
     "offset": 0,
@@ -10747,6 +11014,20 @@
         "negated": false
       }
     ]
+  },
+  {
+    "table": "events",
+    "row_id": "E253",
+    "col": "summary",
+    "offset": 0,
+    "status": []
+  },
+  {
+    "table": "events",
+    "row_id": "E254",
+    "col": "summary",
+    "offset": 0,
+    "status": []
   },
   {
     "table": "events",
@@ -10762,9 +11043,23 @@
   },
   {
     "table": "events",
+    "row_id": "E267",
+    "col": "summary",
+    "offset": 588,
+    "status": []
+  },
+  {
+    "table": "events",
     "row_id": "E270",
     "col": "summary",
     "offset": 633,
+    "status": []
+  },
+  {
+    "table": "events",
+    "row_id": "E271",
+    "col": "summary",
+    "offset": 515,
     "status": []
   },
   {
@@ -10785,6 +11080,13 @@
         "negated": false
       }
     ]
+  },
+  {
+    "table": "events",
+    "row_id": "E272",
+    "col": "summary",
+    "offset": 764,
+    "status": []
   },
   {
     "table": "events",
@@ -11098,5 +11400,19 @@
         "negated": false
       }
     ]
+  },
+  {
+    "table": "events",
+    "row_id": "E455",
+    "col": "summary",
+    "offset": 165,
+    "status": []
+  },
+  {
+    "table": "events",
+    "row_id": "E456",
+    "col": "summary",
+    "offset": 87,
+    "status": []
   }
 ]

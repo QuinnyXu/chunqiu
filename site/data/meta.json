@@ -1,17 +1,17 @@
 {
-  "generated_at": "2026-10-25T23:39:30+00:00",
+  "generated_at": "2026-12-13T05:13:33+00:00",
   "tables": {
     "archaeology": 8,
     "background": 11,
-    "event_people": 1022,
-    "events": 374,
+    "event_people": 1027,
+    "events": 376,
     "office_tenures": 16,
     "passages": 762,
     "people": 248,
-    "places": 119,
+    "places": 120,
     "relations": 420,
     "sources": 248,
-    "verify_marks": 908
+    "verify_marks": 951
   },
   "year_range_bce": {
     "min": -773,

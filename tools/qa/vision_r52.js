@@ -445,9 +445,15 @@ const DRIVE_CHUWU = `(pid) => { state.person = pid; renderTimeline(); return tru
   }`;
   for (const [np, op, W] of [[n1440.p, o1440.p, 1440], [n375.p, o375.p, 375]]) {
     await goPerson(np, NEW, "P_SHUXIANG"); await goPerson(op, OLD, "P_SHUXIANG");
-    const a = await op.evaluate(eval("(" + grab + ")"));
-    const b = await np.evaluate(eval("(" + grab + ")"));
-    ok(a.length === SX_N && b.length === SX_N, W + "px：叔向两版各 " + SX_N + " 卡（期望另路自 event_people.json；旧写死 9）", a.length + " / " + b.length);
+    const aAll = await op.evaluate(eval("(" + grab + ")"));
+    const bAll = await np.evaluate(eval("(" + grab + ")"));
+    /* 〔r63 合入改写·三法之「另路求之」〕叔向「零影响」之前提是其 role 皆不逾胶囊门槛（本短）。r63-C 修正备料给 E271 叔向 role 首句加可独立之短语
+     *   （裁二百七十 三7／§二百零八 四6，C 出界四行准），其 role 由 <60 字增至 99 字，逾 ROLE_GATE=60，新版依本件（r52）之治合当分（roleParts）——此非回归而是本件之治所及。
+     *   故零影响之对读限于「role 不逾门槛」之行；逾门槛者由 json 另路求出（SX_LONG），并断其确逾（不默然剔名）；原按九行之断照录于上、今按短行之集。 */
+    const SX_LONG = new Set(EP.filter(l => l.person_id === "P_SHUXIANG" && (l.role_in_event || "").length > ROLE_GATE).map(l => l.event_id));
+    const a = aAll.filter(x => !SX_LONG.has(x.eid)), b = bAll.filter(x => !SX_LONG.has(x.eid));
+    ok(SX_LONG.size === aAll.length - a.length && [...SX_LONG].every(e => aAll.some(x => x.eid === e)), W + "px：叔向逾门槛（role＞" + ROLE_GATE + " 字）之行由 json 另路求出，计 " + SX_LONG.size + " 行（" + [...SX_LONG].join("、") + "），且皆在页上；其余行入零影响对读", a.length + " 行对读");
+    ok(aAll.length === SX_N && bAll.length === SX_N, W + "px：叔向两版各 " + SX_N + " 卡（期望另路自 event_people.json；旧写死 9）", a.length + " / " + b.length);
     /* ★ r61-Q 校基线·二项期望差异（裁二百二十五 ①，2026-10-13；先查明差在何处，不放判据）
      *   本条原断言『叔向 9 行胶囊与卡体 outerHTML 逐位相同』。今实测 9 卡中 4 卡（E206／E210／E221／E271）卡体不同，
      *   逐处剖开，差异**恰为 r53（27717c3，2026-09-26「⚑H 扩施七栏＋反引号一路」）所致二项、别无他项**：
@@ -512,7 +518,7 @@ const DRIVE_CHUWU = `(pid) => { state.person = pid; renderTimeline(); return tru
        *   今断：「两版盒矩形有差之行之集 ＝ 旧版此宽溢出之行之集」——二集俱于**同一跑、同一份数据**量得
        *   （一为新旧二页盒矩形之比，一为旧版页上 MEASURE 之溢出量），异路而互证；不系叔向之行数，且比「8 或 9」更严
        *   （差须恰落溢出之行，不多不少）。并断旧版溢出之集非空（否则二空集相等即空转）。 */
-      const oldOverIds = (await op.evaluate(eval("(" + MEASURE + ")"))).filter(r => r.over > 0.5).map(r => r.eid).sort();
+      const oldOverIds = (await op.evaluate(eval("(" + MEASURE + ")"))).filter(r => r.over > 0.5 && !SX_LONG.has(r.eid)).map(r => r.eid).sort(); /* r63：逾门槛之行（E271）不入零影响对读，亦自溢出之集同剔，二集同范围 */
       const diffIds = rectDiff.map(x => x.eid).sort();
       ok(oldOverIds.length > 0 && JSON.stringify(diffIds) === JSON.stringify(oldOverIds),
         "375px：叔向两版盒矩形有差之行之集＝旧版此宽溢出之行之集（同一跑量得；此差即甲之治，不是回归；DOM 仍逐位相同，上条已断）",
