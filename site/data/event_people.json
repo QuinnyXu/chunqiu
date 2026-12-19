@@ -1941,9 +1941,9 @@
   {
     "event_id": "E115",
     "person_id": "P_BAILIXI",
-    "role_in_event": "献「救灾恤邻」之议",
+    "role_in_event": "献「救灾恤邻」之议〔2026-12-13 订〕亲至→相关：「謂百里：與諸乎？對曰」是对面之言，然其场在秦廷而传不书其地；本目落绛（输粟之所至），其场无地之文，照一目二场之则，相关。",
     "directness": "direct",
-    "presence": "亲至"
+    "presence": "相关"
   },
   {
     "event_id": "E115",
@@ -1983,9 +1983,9 @@
   {
     "event_id": "E117",
     "person_id": "P_QINMU",
-    "role_in_event": "违谏出师东门之外",
+    "role_in_event": "访于蹇叔而辞其谏、使三帅出师之秦君〔2026-12-13 订〕亲至→相关：「穆公訪諸蹇叔」「公辭焉」其场无地之文；「召孟明、西乞、白乙，使出師於東門之外」是召与使令；东门之外蹇叔哭师，「公使謂之曰」系使人传语，其身在东门无文。本目落雍，其身在雍无地之文，相关。",
     "directness": "direct",
-    "presence": "亲至"
+    "presence": "相关"
   },
   {
     "event_id": "E117",
@@ -2053,9 +2053,9 @@
   {
     "event_id": "E120",
     "person_id": "P_MENGMING",
-    "role_in_event": "将秦师（用孟明）",
+    "role_in_event": "将秦师（用孟明）〔2026-12-13 订〕亲至→相关：传只书「秦伯伐晉，濟河焚舟……封殽尸而還」，「遂霸西戎，用孟明也」是传之论断，非其身行；其在行出《史记·秦本纪》（后出层），不立，相关。",
     "directness": "direct",
-    "presence": "亲至"
+    "presence": "相关"
   },
   {
     "event_id": "E120",
@@ -2067,9 +2067,9 @@
   {
     "event_id": "E121",
     "person_id": "P_QINMU",
-    "role_in_event": "用由余谋、遂霸西戎",
+    "role_in_event": "用由余谋、遂霸西戎〔2026-12-13 订〕亲至→相关：由余之谋只见《史记·秦本纪》（后出层），后出层不立 presence；左传「遂霸西戎」非其身在某地之文，相关。",
     "directness": "direct",
-    "presence": "亲至"
+    "presence": "相关"
   },
   {
     "event_id": "E122",
@@ -2620,16 +2620,16 @@
   {
     "event_id": "E152",
     "person_id": "P_QINMU",
-    "role_in_event": "娶晋献公女为夫人",
+    "role_in_event": "娶晋献公女为夫人〔2026-12-13 订〕亲至→相关：本目只据《史记·秦本纪》（后出层），后出层不立 presence，相关。",
     "directness": "direct",
-    "presence": "亲至"
+    "presence": "相关"
   },
   {
     "event_id": "E152",
     "person_id": "P_MUJI",
-    "role_in_event": "晋女嫁秦为夫人",
+    "role_in_event": "晋女嫁秦为夫人〔2026-12-13 订〕亲至→相关：本目只据《史记·秦本纪》（后出层），后出层不立 presence；左传只以僖公五年「以媵秦穆姬」见其已嫁，相关。",
     "directness": "direct",
-    "presence": "亲至"
+    "presence": "相关"
   },
   {
     "event_id": "E153",
@@ -4881,9 +4881,9 @@
   {
     "event_id": "E304",
     "person_id": "P_XIANQIEJU",
-    "role_in_event": "将中军御秦，彭衙之战秦师败绩。传书「先且居將中軍」是职之明文，非其身在彭衙之明文；战时其人言行传无文。职可推其与事相关，不可推其身在何地，标「相关」（r59-E 由亲至降，裁一百四十二④）",
+    "role_in_event": "将中军御秦，彭衙之战秦师败绩。〔2026-12-13 订〕相关→亲至：「先且居將中軍、趙衰佐之……甲子，及秦師戰于彭衙」——战之日之阵列之文与「戰于彭衙」同叙，比照为右立亲至。",
     "directness": "direct",
-    "presence": "相关"
+    "presence": "亲至"
   },
   {
     "event_id": "E305",
@@ -7185,6 +7185,342 @@
     "event_id": "E456",
     "person_id": "P_CHUZHUANG",
     "role_in_event": "与陈侯、郑伯盟于辰陵之楚君。〔r63-A 续立〕据：经『楚子、陳侯、鄭伯盟于辰陵』（盟而书地，甲①）；落点从阙（辰陵待回填），依 v1.53（乙）第二支亲至。",
+    "directness": "direct",
+    "presence": "亲至"
+  },
+  {
+    "event_id": "E457",
+    "person_id": "P_QINMU",
+    "role_in_event": "自罪而复使孟明为政之秦君。据：秦大夫及左右「言於秦伯曰」而「秦伯曰」答之——对面之言（甲②）；落点从阙，依（乙）第二支，亲至",
+    "directness": "direct",
+    "presence": "亲至"
+  },
+  {
+    "event_id": "E457",
+    "person_id": "P_MENGMING",
+    "role_in_event": "复使为政之秦将。「復使為政」是受事之文，「孟明之罪也」只被言及；其身在场无文，相关",
+    "directness": "direct",
+    "presence": "相关"
+  },
+  {
+    "event_id": "E458",
+    "person_id": "P_ZHAODUN",
+    "role_in_event": "将中军御秦、败秦师于令狐之晋执政。据：「趙盾將中軍……戊子，敗秦師于令狐」——阵列之文与战同叙，比照为右立亲至；「及堇陰，宣子曰」系于堇阴，不以之立",
+    "directness": "direct",
+    "presence": "亲至"
+  },
+  {
+    "event_id": "E458",
+    "person_id": "P_XUNLINFU",
+    "role_in_event": "佐上军御秦之晋卿。据：「荀林父佐上軍」——与令狐之战同叙之阵列之文，比照为右立亲至",
+    "directness": "direct",
+    "presence": "亲至"
+  },
+  {
+    "event_id": "E458",
+    "person_id": "P_SHIHUI",
+    "role_in_event": "随先蔑奔秦者。「己丑，先蔑奔秦，士會從之」：出奔之行在战后，不书其所自；其身于令狐之战在场无文，相关",
+    "directness": "direct",
+    "presence": "相关"
+  },
+  {
+    "event_id": "E459",
+    "person_id": "P_XIQISHU",
+    "role_in_event": "聘鲁致玉、与襄仲往复之秦使。据：经「秦伯使術來聘」——来聘国名之文而行在君所，当其都（照 `E415` 之例）；襄仲辞玉而「對曰」、主人三辞而「賓客曰」——对面之言（甲②），亲至",
+    "directness": "direct",
+    "presence": "亲至"
+  },
+  {
+    "event_id": "E460",
+    "person_id": "P_ZHAODUN",
+    "role_in_event": "将中军御秦于河曲之晋执政。据：「趙盾將中軍……以從秦師于河曲」——阵列之文与战同叙，比照为右立亲至；又「宣子曰：秦獲穿也」而「乃皆出戰」",
+    "directness": "direct",
+    "presence": "亲至"
+  },
+  {
+    "event_id": "E460",
+    "person_id": "P_XUNLINFU",
+    "role_in_event": "佐中军御秦之晋卿。据：「荀林父佐之」——与河曲之战同叙之阵列之文，比照为右立亲至",
+    "directness": "direct",
+    "presence": "亲至"
+  },
+  {
+    "event_id": "E460",
+    "person_id": "P_XIQUE",
+    "role_in_event": "将上军御秦之晋卿。据：「郤缺將上軍」——与河曲之战同叙之阵列之文，比照为右立亲至",
+    "directness": "direct",
+    "presence": "亲至"
+  },
+  {
+    "event_id": "E460",
+    "person_id": "P_ZHAOCHUAN",
+    "role_in_event": "追秦不及、怒而独出之晋卿。据：「趙穿追之不及，反，怒曰……乃以其屬出」——身体之动作与言（甲②），地承上「以從秦師于河曲」，亲至",
+    "directness": "direct",
+    "presence": "亲至"
+  },
+  {
+    "event_id": "E460",
+    "person_id": "P_SHIHUI",
+    "role_in_event": "在秦军中为秦伯谋者。据：「秦伯謂士會曰：若何而戰？對曰」——对面之言（甲②），地承上「以從秦師于河曲」，亲至",
+    "directness": "direct",
+    "presence": "亲至"
+  },
+  {
+    "event_id": "E461",
+    "person_id": "P_QINHUANGONG",
+    "role_in_event": "伐晋而次于辅氏之秦君。据：「秦桓公伐晉，次于輔氏」——V 于某地（甲①），亲至",
+    "directness": "direct",
+    "presence": "亲至"
+  },
+  {
+    "event_id": "E461",
+    "person_id": "P_JINJINGGONG",
+    "role_in_event": "治兵于稷、东行定狄之晋君。传「晉侯治兵于稷……立黎侯而還」——正面书其身在稷，辅氏之役由魏颗（杜注「別遣魏顆距秦」），不在",
+    "directness": "direct",
+    "presence": "不在"
+  },
+  {
+    "event_id": "E462",
+    "person_id": "P_JINLIGONG",
+    "role_in_event": "先至令狐、受史颗之盟之晋君。据：「將會于令狐，晉侯先至焉」——承上之地，其身至令狐（甲①，地承上）；「使史顆盟晉侯于河東」，对面之盟，亲至",
+    "directness": "direct",
+    "presence": "亲至"
+  },
+  {
+    "event_id": "E462",
+    "person_id": "P_QINHUANGONG",
+    "role_in_event": "不肯涉河、遣史颗盟晋侯之秦君。传「秦伯不肯涉河，次于王城」——正面书其不至令狐而次于王城，不在（其场另立 E463）",
+    "directness": "direct",
+    "presence": "不在"
+  },
+  {
+    "event_id": "E462",
+    "person_id": "P_SHIXIE",
+    "role_in_event": "范文子，论此盟之无益。「范文子曰：是盟也何益」——其言之场传不书，在场无文，相关",
+    "directness": "direct",
+    "presence": "相关"
+  },
+  {
+    "event_id": "E463",
+    "person_id": "P_QINHUANGONG",
+    "role_in_event": "次于王城、受郤犨之盟之秦君。据：「秦伯不肯涉河，次于王城」——V 于某地（甲①），亲至",
+    "directness": "direct",
+    "presence": "亲至"
+  },
+  {
+    "event_id": "E463",
+    "person_id": "P_XICHOU",
+    "role_in_event": "涉河盟秦伯之晋使。「晉郤犨盟秦伯于河西」是其身行有地之文，然河西是区域之称、不可落点，其处与王城是否一地传无明文，不推；本目落王城，其身在王城无文，照一目二场之则，相关",
+    "directness": "direct",
+    "presence": "相关"
+  },
+  {
+    "event_id": "E464",
+    "person_id": "P_QINHUANGONG",
+    "role_in_event": "吕相绝秦之辞所责之秦君。只被言及（「君亦不惠稱盟」等，传「秦桓公既與晉厲公為令狐之盟」）；麻隧之战其身在场无文，相关",
+    "directness": "indirect",
+    "presence": "相关"
+  },
+  {
+    "event_id": "E464",
+    "person_id": "P_JINLIGONG",
+    "role_in_event": "使吕相绝秦、会诸侯伐秦之晋君。「晉侯使呂相絕秦」系使令；师还「迓晉侯于新楚」（杜注「既戰，晉侯止新楚」）——麻隧在场无文，相关",
+    "directness": "direct",
+    "presence": "相关"
+  },
+  {
+    "event_id": "E464",
+    "person_id": "P_LUANSHU",
+    "role_in_event": "将中军伐秦之晋执政。据：「晉欒書將中軍……五月丁亥，晉師以諸侯之師及秦師戰于麻隧」——阵列之文与战同叙，比照为右立亲至",
+    "directness": "direct",
+    "presence": "亲至"
+  },
+  {
+    "event_id": "E464",
+    "person_id": "P_SHIXIE",
+    "role_in_event": "将上军伐秦之晋卿。据：「士燮將上軍」——与麻隧之战同叙之阵列之文，比照为右立亲至",
+    "directness": "direct",
+    "presence": "亲至"
+  },
+  {
+    "event_id": "E464",
+    "person_id": "P_XIQI",
+    "role_in_event": "佐上军伐秦之晋卿。据：「郤錡佐之」——与麻隧之战同叙之阵列之文，比照为右立亲至",
+    "directness": "direct",
+    "presence": "亲至"
+  },
+  {
+    "event_id": "E464",
+    "person_id": "P_HANJUE",
+    "role_in_event": "将下军伐秦之晋卿。据：「韓厥將下軍」——与麻隧之战同叙之阵列之文，比照为右立亲至",
+    "directness": "direct",
+    "presence": "亲至"
+  },
+  {
+    "event_id": "E464",
+    "person_id": "P_XUNYING",
+    "role_in_event": "佐下军伐秦之晋卿。据：「荀罃佐之」——与麻隧之战同叙之阵列之文，比照为右立亲至",
+    "directness": "direct",
+    "presence": "亲至"
+  },
+  {
+    "event_id": "E464",
+    "person_id": "P_XIZHI",
+    "role_in_event": "佐新军伐秦之晋卿。据：「郤至佐之」——与麻隧之战同叙之阵列之文，比照为右立亲至",
+    "directness": "direct",
+    "presence": "亲至"
+  },
+  {
+    "event_id": "E464",
+    "person_id": "P_LUCHENGGONG",
+    "role_in_event": "自京师会诸侯伐秦之鲁君。经「公自京師，遂會晉侯……伐秦」（杜注「時公在師」，注家之说）；麻隧之战其身在场传无明文，相关",
+    "directness": "direct",
+    "presence": "相关"
+  },
+  {
+    "event_id": "E465",
+    "person_id": "P_SHIFANG",
+    "role_in_event": "御秦而少之、弗设备之晋将。「士魴禦之」——兵事之词单用，不立；栎之战其身在场无文，相关",
+    "directness": "direct",
+    "presence": "相关"
+  },
+  {
+    "event_id": "E466",
+    "person_id": "P_XUNYAN",
+    "role_in_event": "帅诸侯之师至棫林而令之晋中军将。据：「至于棫林，不獲成焉。荀偃令曰」——对众之令（言），地承上，亲至",
+    "directness": "direct",
+    "presence": "亲至"
+  },
+  {
+    "event_id": "E466",
+    "person_id": "P_WEIJIANG",
+    "role_in_event": "魏庄子，从栾黡而归。据：「左史謂魏莊子曰：不待中行伯乎？莊子曰」——对面之言（甲②），地承上「至于棫林」，亲至",
+    "directness": "direct",
+    "presence": "亲至"
+  },
+  {
+    "event_id": "E466",
+    "person_id": "P_JINDAOGONG",
+    "role_in_event": "待于竟、使六卿帅师之晋君。传「晉侯待于竟，使六卿帥諸侯之師以進」——正面书其身在竟，不在",
+    "directness": "direct",
+    "presence": "不在"
+  },
+  {
+    "event_id": "E466",
+    "person_id": "P_SHUSUNBAO",
+    "role_in_event": "会晋荀偃伐秦之鲁卿。经「叔孫豹會晉荀偃……伐秦」；传于济泾之前书其赋诗（另立 E467），棫林在场无文，相关",
+    "directness": "direct",
+    "presence": "相关"
+  },
+  {
+    "event_id": "E467",
+    "person_id": "P_SHUSUNBAO",
+    "role_in_event": "叔孙穆子，赋《匏有苦叶》以示济泾。据：「叔向見叔孫穆子，穆子賦匏有苦葉」——对面赋诗（甲②），地承上「及涇，不濟」，亲至",
+    "directness": "direct",
+    "presence": "亲至"
+  },
+  {
+    "event_id": "E467",
+    "person_id": "P_SHUXIANG",
+    "role_in_event": "见叔孙穆子、闻赋而退具舟者。据：「叔向見叔孫穆子……叔向退而具舟」——见与身体之动作（甲②），地承上「及涇，不濟」，亲至",
+    "directness": "direct",
+    "presence": "亲至"
+  },
+  {
+    "event_id": "E468",
+    "person_id": "P_ZHAOWU",
+    "role_in_event": "赵孟，与后子论秦君之无道与国祚。「后子見趙孟，趙孟曰」——对面之言，然其场传不书其地，与本目落点（享晋侯于绛）之场异，照一目二场之则「其场无地之文者照今相关」，相关",
+    "directness": "direct",
+    "presence": "相关"
+  },
+  {
+    "event_id": "E117",
+    "person_id": "P_XIQISHU",
+    "role_in_event": "受召出师于东门之外之秦帅。据：「召孟明、西乞、白乙，使出師於東門之外。蹇叔哭之」——东门为其都之门（宫室门庭之名当都，同 `E244`「庭」之例），与孟明视同受蹇叔之哭，亲至（与 `E117` 孟明视之行同理）",
+    "directness": "direct",
+    "presence": "亲至"
+  },
+  {
+    "event_id": "E118",
+    "person_id": "P_XIQISHU",
+    "role_in_event": "殽之役被获之秦帅。据：「獲百里孟明視、西乞術、白乙丙以歸」——于殽被获，身在其地（与 `E118` 孟明视之行同理），亲至",
+    "directness": "direct",
+    "presence": "亲至"
+  },
+  {
+    "event_id": "E119",
+    "person_id": "P_XIQISHU",
+    "role_in_event": "师归而秦伯所哭之「二三子」之一（推）。「鄉師而哭」「以辱二三子」不书其名，其身在场无明文，相关",
+    "directness": "indirect",
+    "presence": "相关"
+  },
+  {
+    "event_id": "E304",
+    "person_id": "P_MENGMING",
+    "role_in_event": "帅师伐晋以报殽之役之秦将。据：「秦孟明視帥師伐晉，以報殽之役……甲子，及秦師戰于彭衙，秦師敗績」——帅师之文与「戰于彭衙」同叙（战且书地），照战阵之职与「帅师……战于某」之例，亲至；本目落彭衙",
+    "directness": "direct",
+    "presence": "亲至"
+  },
+  {
+    "event_id": "E469",
+    "person_id": "P_MENGMING",
+    "role_in_event": "舟中稽首、言「三年將拜君賜」之秦帅。据：「孟明稽首曰」——身体之动作与对面之言，对者阳处父「追之，及諸河……以公命贈孟明」，在场有文；落点从阙，其场即史文所叙之河上，亲至",
+    "directness": "direct",
+    "presence": "亲至"
+  },
+  {
+    "event_id": "E469",
+    "person_id": "P_JINXIANGGONG",
+    "role_in_event": "使阳处父追三帅之晋君。「公使陽處父追之」——使令，其身在河上无文，相关",
+    "directness": "direct",
+    "presence": "相关"
+  },
+  {
+    "event_id": "E458",
+    "person_id": "P_QINKANGGONG",
+    "role_in_event": "送公子雍于晋、多与徒卫之秦君。「秦康公送公子雍于晉，曰……乃多與之徒衛」——其言之场传不书其地，令狐之战其身在场无文，相关",
+    "directness": "direct",
+    "presence": "相关"
+  },
+  {
+    "event_id": "E459",
+    "person_id": "P_QINKANGGONG",
+    "role_in_event": "使西乞术聘鲁之秦君。经「秦伯使術來聘」——使令，其身不至鲁，相关",
+    "directness": "direct",
+    "presence": "相关"
+  },
+  {
+    "event_id": "E460",
+    "person_id": "P_QINKANGGONG",
+    "role_in_event": "伐晋、问计于士会之秦君。据：「秦伯謂士會曰：若何而戰？對曰」——对面之言，对者士会在场有文；又「秦伯以璧祈戰于河」——执物之身行；地承上「以從秦師于河曲」，亲至",
+    "directness": "direct",
+    "presence": "亲至"
+  },
+  {
+    "event_id": "E312",
+    "person_id": "P_QINJINGGONG",
+    "role_in_event": "使士雃乞师于楚之秦君。「秦景公使士雃乞師于楚，將以伐晉」——使令，其身不至楚，相关",
+    "directness": "direct",
+    "presence": "相关"
+  },
+  {
+    "event_id": "E466",
+    "person_id": "P_QINJINGGONG",
+    "role_in_event": "迁延之役所伐之秦君。传于役后书「秦伯問於士鞅曰：晉大夫其誰先亡」——士鞅奔秦后之问对，其场在秦而传不书其地，与本目落点棫林异；棫林在场无文，相关",
+    "directness": "direct",
+    "presence": "相关"
+  },
+  {
+    "event_id": "E468",
+    "person_id": "P_QINJINGGONG",
+    "role_in_event": "后子所避之秦君。传「秦后子有寵於桓，如二君於景」「書曰『秦伯之弟鍼出奔晉』，罪秦伯也」——只被言及，后子适晋、享晋侯之场其身无文，相关",
+    "directness": "indirect",
+    "presence": "相关"
+  },
+  {
+    "event_id": "E153",
+    "person_id": "P_QINKANGGONG",
+    "role_in_event": "随母穆姬登台履薪之大子罃。据：「穆姬聞晉侯將至，以大子罃、弘與女簡、璧，登臺而履薪焉」——为「以」之所偕，身随登台，地承本目之雍，亲至；大子罃即康公，据杜注「罃，康公名」与《史记·秦本纪》「其太子罃代立，是為康公」（注家与后出层之说，medium）",
     "directness": "direct",
     "presence": "亲至"
   }

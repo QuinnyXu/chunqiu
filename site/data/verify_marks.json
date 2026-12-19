@@ -1849,6 +1849,118 @@
     ]
   },
   {
+    "table": "places",
+    "row_id": "L_LINGHU",
+    "col": "coord_basis",
+    "offset": 0,
+    "status": [
+      {
+        "name": "本轮无从核",
+        "negated": false
+      }
+    ]
+  },
+  {
+    "table": "places",
+    "row_id": "L_HEQU",
+    "col": "coord_basis",
+    "offset": 0,
+    "status": [
+      {
+        "name": "本轮无从核",
+        "negated": false
+      }
+    ]
+  },
+  {
+    "table": "places",
+    "row_id": "L_FUSHI",
+    "col": "coord_basis",
+    "offset": 0,
+    "status": [
+      {
+        "name": "本轮无从核",
+        "negated": false
+      }
+    ]
+  },
+  {
+    "table": "places",
+    "row_id": "L_WANGCHENG",
+    "col": "coord_basis",
+    "offset": 0,
+    "status": [
+      {
+        "name": "本轮无从核",
+        "negated": false
+      }
+    ]
+  },
+  {
+    "table": "places",
+    "row_id": "L_MASUI",
+    "col": "coord_basis",
+    "offset": 0,
+    "status": [
+      {
+        "name": "本轮无从核",
+        "negated": false
+      }
+    ]
+  },
+  {
+    "table": "places",
+    "row_id": "L_LIJIN",
+    "col": "coord_basis",
+    "offset": 0,
+    "status": [
+      {
+        "name": "本轮无从核",
+        "negated": false
+      }
+    ]
+  },
+  {
+    "table": "places",
+    "row_id": "L_YULIN",
+    "col": "coord_basis",
+    "offset": 0,
+    "status": [
+      {
+        "name": "本轮无从核",
+        "negated": false
+      }
+    ]
+  },
+  {
+    "table": "places",
+    "row_id": "L_JINGSHUI",
+    "col": "coord_basis",
+    "offset": 0,
+    "status": [
+      {
+        "name": "本轮无从核",
+        "negated": false
+      }
+    ]
+  },
+  {
+    "table": "places",
+    "row_id": "L_PENGYA",
+    "col": "coord_basis",
+    "offset": 0,
+    "status": [
+      {
+        "name": "本轮无从核",
+        "negated": false
+      },
+      {
+        "name": "未核",
+        "negated": false
+      }
+    ]
+  },
+  {
     "table": "sources",
     "row_id": "Z009",
     "col": "notes",
@@ -2080,6 +2192,30 @@
   },
   {
     "table": "sources",
+    "row_id": "Z056",
+    "col": "notes",
+    "offset": 0,
+    "status": [
+      {
+        "name": "未核",
+        "negated": false
+      }
+    ]
+  },
+  {
+    "table": "sources",
+    "row_id": "Z057",
+    "col": "notes",
+    "offset": 0,
+    "status": [
+      {
+        "name": "未核",
+        "negated": false
+      }
+    ]
+  },
+  {
+    "table": "sources",
     "row_id": "Z059",
     "col": "notes",
     "offset": 0,
@@ -2102,6 +2238,18 @@
     "row_id": "Z062",
     "col": "notes",
     "offset": 139,
+    "status": [
+      {
+        "name": "未核",
+        "negated": false
+      }
+    ]
+  },
+  {
+    "table": "sources",
+    "row_id": "Z066",
+    "col": "notes",
+    "offset": 0,
     "status": [
       {
         "name": "未核",
@@ -2205,10 +2353,38 @@
   },
   {
     "table": "sources",
+    "row_id": "Z091",
+    "col": "notes",
+    "offset": 0,
+    "status": [
+      {
+        "name": "未核",
+        "negated": false
+      }
+    ]
+  },
+  {
+    "table": "sources",
     "row_id": "G009",
     "col": "notes",
     "offset": 0,
     "status": [
+      {
+        "name": "未核",
+        "negated": false
+      }
+    ]
+  },
+  {
+    "table": "sources",
+    "row_id": "Z100",
+    "col": "notes",
+    "offset": 0,
+    "status": [
+      {
+        "name": "电子本",
+        "negated": false
+      },
       {
         "name": "未核",
         "negated": false
@@ -3319,6 +3495,22 @@
   },
   {
     "table": "sources",
+    "row_id": "Z135",
+    "col": "notes",
+    "offset": 575,
+    "status": [
+      {
+        "name": "电子本",
+        "negated": false
+      },
+      {
+        "name": "未核",
+        "negated": false
+      }
+    ]
+  },
+  {
+    "table": "sources",
     "row_id": "Z136",
     "col": "notes",
     "offset": 97,
@@ -3863,6 +4055,22 @@
   },
   {
     "table": "sources",
+    "row_id": "Z152",
+    "col": "notes",
+    "offset": 591,
+    "status": [
+      {
+        "name": "电子本",
+        "negated": false
+      },
+      {
+        "name": "未核",
+        "negated": false
+      }
+    ]
+  },
+  {
+    "table": "sources",
     "row_id": "Z153",
     "col": "notes",
     "offset": 255,
@@ -3877,6 +4085,22 @@
       },
       {
         "name": "未取纸本",
+        "negated": false
+      }
+    ]
+  },
+  {
+    "table": "sources",
+    "row_id": "Z153",
+    "col": "notes",
+    "offset": 618,
+    "status": [
+      {
+        "name": "电子本",
+        "negated": false
+      },
+      {
+        "name": "未核",
         "negated": false
       }
     ]
@@ -4441,6 +4665,22 @@
     "row_id": "Z194",
     "col": "notes",
     "offset": 159,
+    "status": [
+      {
+        "name": "电子本",
+        "negated": false
+      },
+      {
+        "name": "未核",
+        "negated": false
+      }
+    ]
+  },
+  {
+    "table": "sources",
+    "row_id": "Z195",
+    "col": "notes",
+    "offset": 83,
     "status": [
       {
         "name": "电子本",
@@ -6830,6 +7070,13 @@
   },
   {
     "table": "passages",
+    "row_id": "Q531",
+    "col": "modern_note",
+    "offset": 0,
+    "status": []
+  },
+  {
+    "table": "passages",
     "row_id": "Q545",
     "col": "modern_note",
     "offset": 0,
@@ -9098,6 +9345,34 @@
     ]
   },
   {
+    "table": "passages",
+    "row_id": "Q859",
+    "col": "modern_note",
+    "offset": 0,
+    "status": [
+      {
+        "name": "电子本",
+        "negated": false
+      }
+    ]
+  },
+  {
+    "table": "passages",
+    "row_id": "Q876",
+    "col": "modern_note",
+    "offset": 0,
+    "status": [
+      {
+        "name": "电子本",
+        "negated": false
+      },
+      {
+        "name": "未核",
+        "negated": false
+      }
+    ]
+  },
+  {
     "table": "people",
     "row_id": "P_WENJIANG",
     "col": "notes",
@@ -9349,6 +9624,32 @@
   },
   {
     "table": "people",
+    "row_id": "P_QINMU",
+    "col": "notes",
+    "offset": 0,
+    "status": []
+  },
+  {
+    "table": "people",
+    "row_id": "P_QINMU",
+    "col": "notes",
+    "offset": 171,
+    "status": [
+      {
+        "name": "未核",
+        "negated": false
+      }
+    ]
+  },
+  {
+    "table": "people",
+    "row_id": "P_BAILIXI",
+    "col": "notes",
+    "offset": 0,
+    "status": []
+  },
+  {
+    "table": "people",
     "row_id": "P_JIANSHU",
     "col": "notes",
     "offset": 0,
@@ -9356,7 +9657,37 @@
   },
   {
     "table": "people",
+    "row_id": "P_MENGMING",
+    "col": "notes",
+    "offset": 0,
+    "status": []
+  },
+  {
+    "table": "people",
+    "row_id": "P_MENGMING",
+    "col": "notes",
+    "offset": 488,
+    "status": [
+      {
+        "name": "电子本",
+        "negated": false
+      },
+      {
+        "name": "未核",
+        "negated": false
+      }
+    ]
+  },
+  {
+    "table": "people",
     "row_id": "P_ZIWEN",
+    "col": "notes",
+    "offset": 0,
+    "status": []
+  },
+  {
+    "table": "people",
+    "row_id": "P_MUJI",
     "col": "notes",
     "offset": 0,
     "status": []
@@ -10570,6 +10901,62 @@
     "status": []
   },
   {
+    "table": "people",
+    "row_id": "P_QINHUANGONG",
+    "col": "notes",
+    "offset": 596,
+    "status": []
+  },
+  {
+    "table": "people",
+    "row_id": "P_XIQISHU",
+    "col": "notes",
+    "offset": 426,
+    "status": []
+  },
+  {
+    "table": "people",
+    "row_id": "P_QINKANGGONG",
+    "col": "notes",
+    "offset": 176,
+    "status": [
+      {
+        "name": "电子本",
+        "negated": false
+      }
+    ]
+  },
+  {
+    "table": "people",
+    "row_id": "P_QINKANGGONG",
+    "col": "notes",
+    "offset": 364,
+    "status": [
+      {
+        "name": "电子本",
+        "negated": false
+      },
+      {
+        "name": "未核",
+        "negated": false
+      }
+    ]
+  },
+  {
+    "table": "people",
+    "row_id": "P_QINKANGGONG",
+    "col": "notes",
+    "offset": 566,
+    "status": []
+  },
+  {
+    "table": "people",
+    "row_id": "P_QINJINGGONG",
+    "col": "notes",
+    "offset": 293,
+    "status": []
+  },
+  {
     "table": "events",
     "row_id": "E007",
     "col": "summary",
@@ -10843,6 +11230,27 @@
   },
   {
     "table": "events",
+    "row_id": "E114",
+    "col": "summary",
+    "offset": 0,
+    "status": []
+  },
+  {
+    "table": "events",
+    "row_id": "E121",
+    "col": "summary",
+    "offset": 0,
+    "status": []
+  },
+  {
+    "table": "events",
+    "row_id": "E122",
+    "col": "summary",
+    "offset": 0,
+    "status": []
+  },
+  {
+    "table": "events",
     "row_id": "E127",
     "col": "summary",
     "offset": 0,
@@ -10858,6 +11266,13 @@
   {
     "table": "events",
     "row_id": "E149",
+    "col": "summary",
+    "offset": 0,
+    "status": []
+  },
+  {
+    "table": "events",
+    "row_id": "E152",
     "col": "summary",
     "offset": 0,
     "status": []
@@ -11205,6 +11620,20 @@
   },
   {
     "table": "events",
+    "row_id": "E304",
+    "col": "summary",
+    "offset": 0,
+    "status": []
+  },
+  {
+    "table": "events",
+    "row_id": "E305",
+    "col": "summary",
+    "offset": 0,
+    "status": []
+  },
+  {
+    "table": "events",
     "row_id": "E313",
     "col": "summary",
     "offset": 0,
@@ -11244,6 +11673,13 @@
   {
     "table": "events",
     "row_id": "E350",
+    "col": "summary",
+    "offset": 0,
+    "status": []
+  },
+  {
+    "table": "events",
+    "row_id": "E353",
     "col": "summary",
     "offset": 0,
     "status": []
@@ -11414,5 +11850,28 @@
     "col": "summary",
     "offset": 87,
     "status": []
+  },
+  {
+    "table": "events",
+    "row_id": "E458",
+    "col": "summary",
+    "offset": 359,
+    "status": []
+  },
+  {
+    "table": "events",
+    "row_id": "E469",
+    "col": "summary",
+    "offset": 0,
+    "status": [
+      {
+        "name": "电子本",
+        "negated": false
+      },
+      {
+        "name": "未核",
+        "negated": false
+      }
+    ]
   }
 ]
