@@ -85,6 +85,9 @@
 //   E205 之卡：断「地点 chip 之有无＝其 place_id 之有无」（81d3d53 时从阙，故无；55aabe9 时 L_LINZI，故有）。
 //   按类反证：页内令一条从阙之事（原样本之首个从阙者；无则 events.json 中 id 序首个无 place_id 之事）复有落点、重绘编年，
 //       「从阙之显」之判须当场红；不红即 exit 2。
+//
+// r63-E 门之修①（裁二百八十 一 Vision 项）：§12「直达后确已滚动到位」之候法由固定 2.5 秒改为候「滚动停」
+//   （连 10 帧 scrollY 不变；上限 6000 ms，逾则另书「未停」之红）；判据一字不变。取数之由见 §12 注。
 const http = require("http"), fs = require("fs"), path = require("path");
 const SITE_DIR = path.resolve(__dirname, "..", "..", "site");
 const OUT = path.resolve(__dirname, "screenshots");
@@ -1218,24 +1221,49 @@ const STATE_HEX = { "齐": "#A5322A", "鲁": "#97561F", "郑": "#35706A", "晋":
    *   一直没被发现，正因为过去只断言「卡片展开了」，从不核**滚动是否真的发生**——
    *   DOM 状态对、读者却看不见目标，是最容易漏过的一类。
    * 故本节的判据只有一个：**scrollY 实测 > 0 且目标落在视口内**。旧码（单 rAF）在此必红。 */
+  /* 〔r63-E 门之修①（裁二百八十 一 Vision 项，2026-12-20）〕候法：固定候 2.5 秒 → 候「滚动停」。判据（scrollY 峰值 >0 且目标入视口）一字不变。
+   *   〔原式照录〕const trace = []; const t = setInterval(() => trace.push(Math.round(scrollY)), 80);
+   *              eval(js); await new Promise(r => setTimeout(r, 2500)); clearInterval(t);
+   *   今式：eval(js) 后逐 rAF 帧读 scrollY（原值，不取整），连 SPOT_STILL_N 帧与前帧全等即为「停」，停即量；
+   *     自 eval 起逾 SPOT_CAP_MS 而未停者，照量（判据照判），另书一条「未停」之红。峰值取自同一逐帧之迹。
+   *   取数之由（2026-12-20 实测，1440×900、dsf 2，§12 三例各三轮，逐帧之迹）：
+   *     · 起动前与动中，scrollY 连续不变之最长游程 3 帧（hash 导航后渲染、双 rAF 让帧、同文档导航之滚动复位之后各有 2–3 帧之静）；
+   *       故 SPOT_STILL_N＝10（约 170 ms），逾所见最长之静三倍，不至起动前误判为停。旧码（单 rAF，滚动未起）则于 10 帧后判停于 0，峰值 0，照判红。
+   *     · 自 eval 至末动最晚 1872 ms（首轮冷渲编年全表）；加 10 帧之候约 2.05 s。SPOT_CAP_MS＝6000，三倍有余。
+   *   环境变量 R24A_SPOT_CAP_MS 可改上限——**只为按类反证**（设极小，「未停」之路须红），门之常态不设。 */
+  const SPOT_STILL_N = 10;
+  const SPOT_CAP_MS = process.env.R24A_SPOT_CAP_MS ? +process.env.R24A_SPOT_CAP_MS : 6000;
   H("12) 搜索直达落锚滚动回归门（r25 顺带修正·永久保留）");
+  say("  候法：候「滚动停」——连 " + SPOT_STILL_N + " 帧 scrollY 不变；上限 " + SPOT_CAP_MS + " ms" + (process.env.R24A_SPOT_CAP_MS ? "（★ R24A_SPOT_CAP_MS 在设：按类反证之态，非门常态）" : ""));
   for (const cs of [
     { n: "编年·事件", hash: "#/chronicle", js: 'pendingSpot={view:"chronicle",type:"event",eid:"E205"};setHash(null,"chronicle");', sel: '#chron-list [data-eid="E205"]' },
     { n: "编年·原文", hash: "#/chronicle", js: 'pendingSpot={view:"chronicle",type:"quote",eid:"E205",qid:"Q277"};setHash(null,"chronicle");', sel: '#chron-list [data-eid="E205"]' },
     { n: "时间线·事件（既有路径）", hash: "#/p/P_ZICHAN/timeline", js: 'pendingSpot={view:"timeline",type:"event",eid:"E195"};setHash("P_ZICHAN","timeline");', sel: '#timeline-list [data-eid="E195"]' },
   ]) {
     await p.goto(origin + "/#/", { waitUntil: "load" }); await p.waitForTimeout(900);
-    const res = await p.evaluate(async ([js, sel]) => {
-      const trace = []; const t = setInterval(() => trace.push(Math.round(scrollY)), 80);
+    const res = await p.evaluate(async ([js, sel, STILL_N, CAP_MS]) => {
+      const trace = []; let still = 0, last = null, settled = false; const t0 = performance.now();
       // eslint-disable-next-line no-eval
       eval(js);
-      await new Promise(r => setTimeout(r, 2500)); clearInterval(t);
+      await new Promise(done => {
+        const tick = () => {
+          const y = scrollY; trace.push(Math.round(y));
+          still = (last !== null && y === last) ? still + 1 : 0; last = y;
+          if (still >= STILL_N) { settled = true; return done(); }
+          if (performance.now() - t0 > CAP_MS) return done();
+          requestAnimationFrame(tick);
+        };
+        requestAnimationFrame(tick);
+      });
       const d = document.querySelector(sel);
       const r = d ? d.getBoundingClientRect() : null;
       return { max: Math.max(...trace), sy: Math.round(scrollY), y: r ? Math.round(r.y) : null,
-               vh: innerHeight, inView: !!(r && r.y > -r.height && r.y < innerHeight), hash: location.hash };
-    }, [cs.js, cs.sel]);
+               vh: innerHeight, inView: !!(r && r.y > -r.height && r.y < innerHeight), hash: location.hash,
+               settled, frames: trace.length, ms: Math.round(performance.now() - t0) };
+    }, [cs.js, cs.sel, SPOT_STILL_N, SPOT_CAP_MS]);
     say("  " + cs.n + "：" + JSON.stringify(res));
+    OK(res.settled, cs.n + "：滚动已停（连 " + SPOT_STILL_N + " 帧 scrollY 不变；历 " + res.frames + " 帧、" + res.ms + " ms）"
+       + (res.settled ? "" : "——★ 未停：逾上限 " + SPOT_CAP_MS + " ms 仍在动，下条之量取于动中"));
     OK(res.max > 0 && res.inView,
        cs.n + "：直达后确已滚动到位（scrollY 峰值 " + res.max + "，目标 y=" + res.y + " 落在视口 " + res.vh + " 内）");
   }

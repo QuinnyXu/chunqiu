@@ -145,7 +145,8 @@ function roleDiffRows(oldEp, curEp, pid) {
   }
   return { diff, added };
 }
-const SX_ROLE = roleDiffRows(EP_OLDREF, EP, "P_SHUXIANG");
+/* 〔r63-E 门之修②（裁二百八十 一 Vision 项，2026-12-20）〕此处原立 `const SX_ROLE = roleDiffRows(EP_OLDREF, EP, "P_SHUXIANG");`，
+ *   自门之修二（裁二百七十四）以 sxPartition（下）代之后，全门无一处读之（下注所录 a7c4138 之原断是注文，非码）——去之。 */
 /* ---- r63 门之修二（team/round61_prompts.md §二百二十 裁二百七十四 一，2026-12-13）：立经裁之单列；单列之行断其新形 ----
  *   其由（裁文）：前裁「变而未逾照今红」立时只虑「改而逾门槛、出对读」一途；第一批第三笔去 E271 叔向之修订说明句，其 role 72→56 字，
  *   不复逾 ROLE_GATE——改而未逾，二版卡体之文不同（对照版 41 字），复入对读必红；「零影响」之前提（数据未改）于此行不成。
