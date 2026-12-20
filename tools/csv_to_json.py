@@ -62,7 +62,28 @@ def convert(value):
     return value
 
 
+USAGE = "用法：python tools/csv_to_json.py        （无参；由 data/csv/ 生成 site/data/*.json）\n" \
+        "      python tools/csv_to_json.py -h|--help   只印本用法，不生成"
+
+
+def check_args(argv):
+    """r63-E 小笔（裁二百八十）：未识之参即报错、以 2 退出、不生成；-h/--help 只印用法、以 0 退出、不生成。
+    返回 None 表示照旧生成；否则返回退出码。"""
+    args = argv[1:]
+    if not args:
+        return None
+    if all(a in ("-h", "--help") for a in args):
+        print(USAGE)
+        return 0
+    bad = [a for a in args if a not in ("-h", "--help")]
+    print(f"错误：未识之参数：{' '.join(bad)}\n{USAGE}", file=sys.stderr)
+    return 2
+
+
 def main():
+    rc = check_args(sys.argv)
+    if rc is not None:
+        return rc
     csv_files = sorted(CSV_DIR.glob("*.csv"))
     if not csv_files:
         print(f"错误：{CSV_DIR} 下没有 CSV 文件", file=sys.stderr)
