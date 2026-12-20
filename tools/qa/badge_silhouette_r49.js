@@ -5,7 +5,13 @@
  *   ★ 余者（「通过·但已进现库最紧 2%…记观察」、点名逐对之 IoU 与「通过／存疑／撞形」或「更紧／松」之注、同弧组内最紧）俱为记实，不入退出码。
  *   ★ 此前本门「须改形」只印不判、恒 exit 0，抛错以 1 退——自 r61-X 起三分如上。
  */
-/* 〔r62-U-丙 改〕名录 49→53：纳秦、晋、楚、鲁四人（NEW，裁二百六十三 四；站长「照荐」§一百七十六，俱取甲稿）——蹇叔·二陵（badge_jianshu，Q646）、
+/* 〔r63-U-丁 改〕名录 53→54：纳孟明视·舟中（badge_mengming，NEW；§二百十六 站长择「新甲」，裁二百七十七 一2；取 Q876「則在舟中矣」）。
+ * GRP 显式同步：秦组 3→4（加孟明视）。点名逐对改为本枚出稿时三尺度之近邻（甯武子、栾书、郑庄公、鲍叔牙、息妫、文姜、子产、孙林父、
+ * 哀姜）及题近之枚（晋文公·济河之舟——同有舟、水；宋襄公·泓上之旆、郤克、鲁庄公、蒯聩·戈——出稿所避之旆鼓戈；宣姜·新台临河——同有水），
+ * 并秦组秦穆公、穆姬、蹇叔，孔子·胡簋（design_notes §2.5 惯例复测）。判据、三尺度、线宽一字未动。蹇叔、怀嬴、申包胥、哀姜自此不再标「新」。
+ * 出稿之量见 team/u_ding_draft/_v2/silhouette_output.txt、full_table.md。
+ *
+ * 〔r62-U-丙 改〕名录 49→53：纳秦、晋、楚、鲁四人（NEW，裁二百六十三 四；站长「照荐」§一百七十六，俱取甲稿）——蹇叔·二陵（badge_jianshu，Q646）、
  * 怀嬴·沃盥（badge_huaiying，Q648／Q092）、申包胥·庭墙（badge_shenbaoxu，Q374）、哀姜·柩车（badge_aijiang，Q750／Q749）。
  * GRP 显式同步：秦组 2→3 自此入 GRP（显式书三枚）；晋组 8→9（加怀嬴）；楚组 4→5（加申包胥）；鲁组 8→9（加哀姜）。
  * 点名逐对改为四枚出稿时三尺度之近邻（阖庐、夏姬、息妫、韩厥、子产、宋襄公、齐桓公、鲁庄公、管仲、齐襄公·雷纹、鲍叔牙、定姜、赵盾）
@@ -63,7 +69,7 @@ const ICONS = path.join(ROOT, "site", "assets", "icons");
 const KONGZI_SRC = path.join(ICONS, "badge_kongzi.svg");
 const OUT = path.resolve(__dirname, "screenshots");
 
-const NEW = ["badge_jianshu", "badge_huaiying", "badge_shenbaoxu", "badge_aijiang"];
+const NEW = ["badge_mengming"];   // r63-U-丁
 const NAMES = {
   badge_wenjiang: "文姜·涡纹", badge_qixiang: "齐襄公·雷纹", badge_qihuan: "齐桓公·连环三盟",
   badge_guanzhong: "管仲·衡轻重", badge_baoshuya: "鲍叔牙·税械",
@@ -86,7 +92,8 @@ const NAMES = {
   badge_weixiangong: "卫献公·射鸿", badge_kuaikui: "蒯聩·戈",
   badge_jiwenzi: "季文子·马不食粟", badge_mujiang: "穆姜·艮", badge_shusunbao: "叔孙豹·裂帛",
   badge_cuizhu: "崔杼·大宫", badge_chenheng: "陈恒·鞭",
-  badge_jianshu: "蹇叔·二陵（新）", badge_huaiying: "怀嬴·沃盥（新）", badge_shenbaoxu: "申包胥·庭墙（新）", badge_aijiang: "哀姜·柩车（新）",
+  badge_jianshu: "蹇叔·二陵", badge_huaiying: "怀嬴·沃盥", badge_shenbaoxu: "申包胥·庭墙", badge_aijiang: "哀姜·柩车",
+  badge_mengming: "孟明视·舟中（新）",
 };
 /* 24px 类别图标一并入表——跨尺度关系是第二位判据（design_notes §4），只留痕报数。
    本轮尤须留痕者：huimeng（会盟＝鼎），与新枚同为礼器同尺度。 */
@@ -98,7 +105,7 @@ const GRP = {
   "郑组 5 人": ["badge_zhengzhuang", "badge_zhengzhao", "badge_wujiang", "badge_jizhong", "badge_zichan"],
   "晋组 8→9 人": ["badge_jinwen", "badge_liji", "badge_huaiying", "badge_shuxiang", "badge_qixidafu", "badge_hanjue", "badge_zhaodun", "badge_xike", "badge_luanshu"],
   "楚组 4→5 人": ["badge_chucheng", "badge_chuzhuang", "badge_shenbaoxu", "badge_xigui", "badge_chuzhao"],   // r62-U-丙 加申包胥
-  "秦组 2→3 人": ["badge_qinmu", "badge_muji", "badge_jianshu"],   // r62-U-丙 显式入 GRP
+  "秦组 3→4 人": ["badge_qinmu", "badge_muji", "badge_jianshu", "badge_mengming"],   // r62-U-丙 显式入 GRP；r63-U-丁 加孟明视
   "吴组 3 人": ["badge_helu", "badge_wuyuan", "badge_fucha"],
   "卫组 2→7 人": ["badge_zhuangjiang", "badge_xuanjiang", "badge_ningwuzi", "badge_sunlinfu", "badge_dingjiang", "badge_weixiangong", "badge_kuaikui"],   // r62-U-甲 显式加
 };
@@ -191,7 +198,7 @@ let MUST_REDRAW = 0;   // r61-X：须改形之计
      *  孔子×管仲「衡轻重」／介之推「文之渐隐」／息妫「桃花」——三档中曾入最近 6 枚者。 */
     const NAMED = [];
     const jin = ["badge_jinwen","badge_liji","badge_shuxiang","badge_qixidafu","badge_hanjue"];
-    for (const n of NEW) for (const o of ["badge_helu","badge_xiaji","badge_xigui","badge_hanjue","badge_zichan","badge_songxiang","badge_qihuan","badge_luzhuang","badge_guanzhong","badge_qixiang","badge_baoshuya","badge_dingjiang","badge_zhaodun","badge_qinmu","badge_muji","badge_chucheng","badge_jiwenzi","badge_caogui","badge_kongzi"]) NAMED.push([n,o]);   // r62-U-丙：四枚出稿时之近邻＋秦组、楚组、鲁组诸邻＋孔子（§2.5 复测）
+    for (const n of NEW) for (const o of ["badge_ningwuzi","badge_luanshu","badge_zhengzhuang","badge_baoshuya","badge_xigui","badge_wenjiang","badge_zichan","badge_sunlinfu","badge_aijiang","badge_jinwen","badge_songxiang","badge_xike","badge_luzhuang","badge_kuaikui","badge_xuanjiang","badge_qinmu","badge_muji","badge_jianshu","badge_kongzi"]) NAMED.push([n,o]);   // r63-U-丁：本枚出稿时之近邻＋题近诸枚＋秦组三枚＋孔子（§2.5 复测）；r62-U-丙 旧单见 git 史
     console.log("\n  —— 点名逐对 ——");
     for (const [a, b] of NAMED) {
       const v = iou(masks[a], masks[b]);
@@ -199,8 +206,10 @@ let MUST_REDRAW = 0;   // r61-X：须改形之计
                   "（相对现库最紧 " + base.v.toFixed(3) + "：" + (v > base.v ? "⚠ 更紧" : "松") + "）");
     }
 
-    /* 各族组内最紧：逐组报「加入新枚前／后」，自证未使任何一族可辨性变差 */
-    console.log("\n  —— 各族组内最紧（前 → 后）——");
+    /* 各族组内最紧：逐组报今之最紧对（含新枚），只印不入断。
+     * 〔r63-U-丁 乙段续，裁二百七十八 三3〕旧标题「（前 → 后）」而源作 `const after = before`、只印一值（旧疵）；今只改印——
+     * 标题改「各族组内最紧（今）」，去「→」与空之 tag 及鲁组「含新枚后」之尾；判据与判红之数不动。 */
+    console.log("\n  —— 各族组内最紧（今）——");
     const worstOf = (grp) => {
       let w = { v: -1 };
       for (let i = 0; i < grp.length; i++) for (let j = i + 1; j < grp.length; j++) {
@@ -210,11 +219,8 @@ let MUST_REDRAW = 0;   // r61-X：须改形之计
       return w;
     };
     for (const [nm, grp] of Object.entries(GRP)) {
-      const before = worstOf(grp);
-      const after = before; const tag = "";
-      console.log("   " + nm + "：" + NAMES[before.a] + " × " + NAMES[before.b] + " " +
-                  before.v.toFixed(3) + "  → " + tag +
-                  (grp === LU ? "；含新枚后最紧对＝" + NAMES[after.a] + " × " + NAMES[after.b] : ""));
+      const w = worstOf(grp);
+      console.log("   " + nm + "：" + NAMES[w.a] + " × " + NAMES[w.b] + " " + w.v.toFixed(3));
     }
   }
 
@@ -232,7 +238,7 @@ let MUST_REDRAW = 0;   // r61-X：须改形之计
     const cells = badges.map(b => ({ b, name: NAMES[b] }));
     await p.setViewportSize({ width: 1180, height: 620 });
     await p.setContent(`<body style="margin:0;background:#F4EDDF;font:12px/1.6 system-ui,sans-serif;color:#2E2A24">
-      <div style="padding:14px 16px;font-size:14px">徽记 silhouette 对照 · ${sc.label} · 剥外圈 · r62-U-丙（53 枚）</div>
+      <div style="padding:14px 16px;font-size:14px">徽记 silhouette 对照 · ${sc.label} · 剥外圈 · r63-U-丁（54 枚）</div>
       <div style="display:flex;flex-wrap:wrap;gap:14px;padding:0 16px 16px">
       ${cells.map(c => `<div style="width:98px;text-align:center">
         <div style="height:${sc.size + 8}px;display:flex;align-items:center;justify-content:center;color:${NEW.includes(c.b) ? "#BC4433" : "#2E2A24"}">

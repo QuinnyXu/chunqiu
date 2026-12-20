@@ -203,6 +203,12 @@ const PROTAGONISTS = [
    * 徽记＝二陵（badge_jianshu）：Q646（僖三十二传）「晉人禦師必於殽，殽有二陵焉……必死是間，余收爾骨焉」
    *   ——二丘相对、中一路蜿蜒入其间：其人哭送之时所言之地。state 只「秦」，省 home。 */
   { id: "P_JIANSHU",     color: "", badge: "badge_jianshu",     fallback: "蹇叔" },
+  /* r63-U-丁 乙段（§二百十六 站长择「新甲」；裁二百七十七 一2）：孟明视升一级，秦 3→4，全库 53→54。
+   * 插序之则（见鲁组哀姜注）：孟明视首年前 628，组内秦穆公、穆姬、蹇叔无首年晚于之者，殿后——秦穆公、穆姬、蹇叔、孟明视。
+   * 徽记＝舟中（badge_mengming）：Q876（僖三十三传，挂 E469）「公使陽處父追之，及諸河，則在舟中矣……孟明稽首曰……三年將拜君賜」
+   *   ——右一道岸（晋在东）、左一舟已离岸首昂向西（归秦）、舟下一道水；无桅、无旆、不画人。名作「舟中」，
+   *   不用「济河」二字（与晋文公「济河之舟」分）。出稿与撞形之量见 team/u_ding_draft/_v2/。state 只「秦」，省 home。 */
+  { id: "P_MENGMING",    color: "", badge: "badge_mengming",    fallback: "孟明视" },
   { id: "P_ZHUANGJIANG", color: "", badge: "badge_zhuangjiang", fallback: "庄姜", home: "卫" },
   { id: "P_XUANJIANG",   color: "", badge: "badge_xuanjiang",   fallback: "宣姜", home: "卫" },
   /* r62-U-甲（裁二百四十六；裁二百四十七 站长示可 §一百〇七）：升卫五人，卫分区一级 2→7。

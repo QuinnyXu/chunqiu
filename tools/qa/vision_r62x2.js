@@ -13,6 +13,8 @@
  *      〔r62-U-丙 乙段再续，裁二百六十五 二〕立「事迹使然之离群」名单 OUTLIER_EXEMPT（照 tools/validate.py PROTAG_PLACE_EXEMPT 之式，比值不比名）：
  *      断离群之集与名单所列（今仍离群者）逐人同，且其所近之国（b 所取之国）与名单所书同；名单中人不复离群 → 印「豁免未用」（不红）；
  *      名单外有人离群 → 照旧红；名单之人须在 people.json、名同、仍为一级，否则红。反证：名单去申包胥 → 红；所近之国改他国（吴）→ 红。
+ *      〔r63-U-丁 乙段续，裁二百七十八 一〕名单立秦穆公（近「楚」，比限 1.03）；名单添第四项「比限」（a／b 之上限，可缺），逾之即红「逾单列比限」。
+ *      加印（备查，不入判）秦穆公距秦、晋、楚三组之均距。反证加二：名单去秦穆公 → 红；其比限改 1.005 → 红。反证逐人，其人今离群方跑。
  *      宽量（「他国」连在图只一人之国亦计）另印备查。
  *      反证：页内令 PANO_FORCE.COH＝0、CTR＝0、XREP＝1（去国聚、国心、异国斥力三力），清存重绘——离群须 ＞0，不红即 exit 2。
  *  §二 「显示全部」之耗时（裁二百五十一 三3）：1440、375 各三绘（每绘清布局之存），取布局之中位数（ms，页内 performance.now）；
@@ -47,10 +49,13 @@ const stOf = (id) => HOME[id] || (PEOPLE.find(p => p.id === id).state || "").spl
 /* 事迹使然之离群（裁二百六十五 二）：id → [名, 所近之国, 所据之裁]。★ 增删须裁。
  *   比值不比名（照 tools/validate.py :171 PROTAG_PLACE_EXEMPT）：id 须存于 people.json、name 与此全同、is_protagonist 1，
  *   否则红「名单已失其人，须裁」；所近之国须与另路所算之 b 之国全同。 */
+/* 〔r63-U-丁 乙段续，裁二百七十八 一〕第四项「比限」（可缺）＝本国之均距 a／所近之国之均距 b 之上限；逾之即红（「逾单列比限」）。
+ *   只免边际之离，不免大离。无第四项者（申包胥）照旧，不限其比。 */
 const OUTLIER_EXEMPT = {
   P_SHENBAOXU: ["申包胥", "秦", "裁二百六十五"],   // 一生之事在秦（乞师）、吴（伍员）、越（使越），与楚主角世次不及；补 R470 后仍离群
+  P_QINMU: ["秦穆公", "楚", "裁二百七十八", 1.03],   // 一级之边秦三晋二；所近之国楚系国心环上之邻，非史事；差 1.0；r62-X4 及秦组再变时复量，能去则去
 };
-/* 判离群之集与名单：strict＝另路之离群（{id, nb, s}）；返 { bad：红之由, unused：豁免未用 } */
+/* 判离群之集与名单：strict＝另路之离群（{id, nb, a, b, s}）；返 { bad：红之由, unused：豁免未用 } */
 function judgeOutliers(strict, list) {
   const bad = [], unused = [];
   for (const [id, [name]] of Object.entries(list)) {
@@ -61,6 +66,7 @@ function judgeOutliers(strict, list) {
     const e = list[o.id];
     if (!e) bad.push("名单外离群：" + o.s);
     else if (o.nb !== e[1]) bad.push("所近之国与名单不合：" + o.s + "（名单书「" + e[1] + "」）");
+    else if (e[3] != null && !(o.a / o.b <= e[3])) bad.push("逾单列比限：" + o.s + "（比 " + (o.a / o.b).toFixed(4) + " ＞ 比限 " + e[3] + "，" + e[2] + "）");
   }
   for (const [id, [name, st, ruling]] of Object.entries(list)) if (!strict.some(o => o.id === id)) unused.push("豁免未用：" + name + "（" + id + "）今不离群，名单所书「近" + st + "」（" + ruling + "）今未生效");
   return { bad, unused };
@@ -98,7 +104,7 @@ function outliers(pts) {
     let b = Infinity, nb = "", b1 = Infinity, nb1 = "";
     for (const [st, vs] of by) { if (st === v.st) continue; const m = mean(v, vs); if (vs.length >= 2 && m < b) { b = m; nb = st; } if (m < b1) { b1 = m; nb1 = st; } }
     const name = PEOPLE.find(p => p.id === v.id).name;
-    if (b < a) strict.push({ id: v.id, nb, s: name + "（" + v.st + "；本国 " + a.toFixed(1) + "／" + nb + " " + b.toFixed(1) + "）" });
+    if (b < a) strict.push({ id: v.id, nb, a, b, s:name + "（" + v.st + "；本国 " + a.toFixed(1) + "／" + nb + " " + b.toFixed(1) + "）" });
     if (b1 < a) loose.push({ id: v.id, s: name + "（" + v.st + "→" + nb1 + "）" });
   }
   return { strict, loose };
@@ -138,7 +144,17 @@ const fontPx = (pg, sel) => pg.evaluate((sel) => {
     const { ctx, pg } = await open(1440);
     const pre = await pg.evaluate(() => ({ mode: relView.mode, showAll: relView.showAll, n: document.querySelectorAll("#rel-canvas .rel-node").length }));
     selfcheck(pre.mode === "pano" && !pre.showAll && pre.n === PEOPLE.filter(p => +p.is_protagonist === 1).length, "默认视图：全景、只主角，" + pre.n + " 人");
-    const o = outliers(await centers(pg));
+    const pts0 = await centers(pg);
+    const o = outliers(pts0);
+    /* 〔备查·不入判，裁二百七十八 一〕秦穆公距秦、晋、楚三组之均距（本国之组去其自身） */
+    {
+      const me = pts0.find(v => v.id === "P_QINMU");
+      if (me) console.log("    〔备查·不入判〕秦穆公距三组之均距：" + ["秦", "晋", "楚"].map(st => {
+        const vs = pts0.filter(u => u !== me && stOf(u.id) === st);
+        return st + "（" + vs.length + " 人）" + (vs.length ? (vs.reduce((s, u) => s + Math.hypot(u.x - me.x, u.y - me.y), 0) / vs.length).toFixed(1) : "—");
+      }).join("、"));
+      else console.log("    〔备查·不入判〕秦穆公不在图");
+    }
     const pageList = await pageOutliers(pg);
     selfcheck(o.strict.map(x => x.id).sort().join(",") === pageList, "另路之离群名单与页内 panoOutliers 同", "另路 [" + o.strict.map(x => x.id).join(",") + "]／页内 [" + pageList + "]");
     /* 〔裁二百六十五 二〕旧断「离群 0」改为与「事迹使然之离群」名单逐人同 */
@@ -147,15 +163,21 @@ const fontPx = (pg, sel) => pg.evaluate((sel) => {
       (o.strict.length ? "：" + o.strict.map(x => x.s).join("、") : ""), jo.bad.join("；"));
     for (const u of jo.unused) console.log("    ★ " + u);
     {
-      const listed = Object.keys(OUTLIER_EXEMPT).filter(id => o.strict.some(x => x.id === id));
-      if (listed.length) {
-        const noSBX = Object.fromEntries(Object.entries(OUTLIER_EXEMPT).filter(([id]) => id !== "P_SHENBAOXU"));
-        const j1 = judgeOutliers(o.strict, noSBX);
+      /* 反证逐人：其人今离群方跑（不离群则「豁免未用」，去之亦不红，无从反证）。〔裁二百七十八 一〕秦穆公之二反证随之立。 */
+      const without = (id) => Object.fromEntries(Object.entries(OUTLIER_EXEMPT).filter(([k]) => k !== id));
+      if (o.strict.some(x => x.id === "P_SHENBAOXU")) {
+        const j1 = judgeOutliers(o.strict, without("P_SHENBAOXU"));
         anti(j1.bad.length > 0, "名单去申包胥 → " + (j1.bad.join("；") || "无红"));
         const alt = { ...OUTLIER_EXEMPT, P_SHENBAOXU: ["申包胥", "吴", "裁二百六十五"] };
         const j2 = judgeOutliers(o.strict, alt);
         anti(j2.bad.length > 0, "名单所书之国改为「吴」→ " + (j2.bad.join("；") || "无红"));
-      } else console.log("    〔反证无从〕名单中人今俱不离群（豁免未用），名单之二反证不跑");
+      } else console.log("    〔反证无从〕申包胥今不离群（豁免未用），其二反证不跑");
+      if (o.strict.some(x => x.id === "P_QINMU")) {
+        const j3 = judgeOutliers(o.strict, without("P_QINMU"));
+        anti(j3.bad.length > 0, "名单去秦穆公 → " + (j3.bad.join("；") || "无红"));
+        const j4 = judgeOutliers(o.strict, { ...OUTLIER_EXEMPT, P_QINMU: [...OUTLIER_EXEMPT.P_QINMU.slice(0, 3), 1.005] });
+        anti(j4.bad.length > 0, "秦穆公比限改 1.005 → " + (j4.bad.join("；") || "无红"));
+      } else console.log("    〔反证无从〕秦穆公今不离群（豁免未用），其二反证不跑");
     }
     console.log("    〔备查〕宽量（他国连在图只一人之国）离群 " + o.loose.length + (o.loose.length ? "：" + o.loose.map(x => x.s).join("、") : ""));
     await setAll(pg, true);
