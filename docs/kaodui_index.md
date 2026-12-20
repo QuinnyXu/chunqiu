@@ -15,7 +15,7 @@
 | `data/csv/places.csv` | 129 | `646b6cc1a016` |
 | `data/csv/sources.csv` | 249 | `c3f8c1ce1c62` |
 | `data/csv/passages.csv` | 783 | `1e4066422349` |
-| `data/csv/people.csv` | 252 | `0676b42d32fb` |
+| `data/csv/people.csv` | 252 | `2b41d11098dc` |
 | `data/csv/events.csv` | 389 | `1b8affbd0c84` |
 
 指纹相同则本文件可逐字重现（生成器不取墙钟时间，输出只系于输入）。
