@@ -88,6 +88,10 @@
 //
 // r63-E 门之修①（裁二百八十 一 Vision 项）：§12「直达后确已滚动到位」之候法由固定 2.5 秒改为候「滚动停」
 //   （连 10 帧 scrollY 不变；上限 6000 ms，逾则另书「未停」之红）；判据一字不变。取数之由见 §12 注。
+//
+// r63-E 直达之修（裁二百八十二 二，2026-12-21）：§12「直达」自新文档起——每例先至 about:blank 再 goto 其址（`/#/`），
+//   不复以 hash 之变承前例之滚动；起手自检（新文档、eval 前与首帧 scrollY＝0、首动之帧非前例终位）不合即 exit 2；
+//   按类反证：新文档内令 spotScrollInto 为空（注入，不改 site/），三例之判俱须红，不俱红即 exit 2。判据一字不变。
 const http = require("http"), fs = require("fs"), path = require("path");
 const SITE_DIR = path.resolve(__dirname, "..", "..", "site");
 const OUT = path.resolve(__dirname, "screenshots");
@@ -1233,15 +1237,38 @@ const STATE_HEX = { "齐": "#A5322A", "鲁": "#97561F", "郑": "#35706A", "晋":
    *   环境变量 R24A_SPOT_CAP_MS 可改上限——**只为按类反证**（设极小，「未停」之路须红），门之常态不设。 */
   const SPOT_STILL_N = 10;
   const SPOT_CAP_MS = process.env.R24A_SPOT_CAP_MS ? +process.env.R24A_SPOT_CAP_MS : 6000;
+  /* 〔r63-E 直达之修（裁二百八十二 二，2026-12-21）〕前置：「直达」自新文档起。
+   *   旧前置之弱（r63-E 门之修① 时 Vision 实测上报）：每例 `goto("/#/")` 于前例之页只改 hash，是同文档导航，
+   *     scrollY 承前例之余位——「时间线·事件」第 1 帧即 994 而后不动、「编年·原文」第 1 帧即跃至前例（同为 E205）终位，
+   *     判据（峰值 >0 且目标入视口）可为前例之余位所满足，不必是本例之滚动。
+   *   今式：每例先至 about:blank，再 goto 其址（`/#/`，即搜索发起之页），是新文档；
+   *     起手自检（不合即门自错，exit 2）：① 新文档——前例于其页所留之记（window.__r24aZd）不在；
+   *       ② eval 前 scrollY＝0；③ eval 后首帧 scrollY＝0，且首动之帧（首个非 0 之帧）非前例之终位——旧前置之病形
+   *       正是第 0 帧为 0、次帧即跃至前例终位（team/r63e/probe12_frames.log），故只断第 0 帧不足以识之。
+   *   按类反证：同此前置，于新文档内令站之「直达后滚动」之函数 spotScrollInto 为空（注入，不改 site/），
+   *     三例之判（判据同正验，一字不变）俱须红；有一例不红即门自错（exit 2）。反证后复至 about:blank 再入 `/#/`，不留注入。
+   *   判据一字不变；候法（候「滚动停」）照 r63-E 门之修① 不变。 */
   H("12) 搜索直达落锚滚动回归门（r25 顺带修正·永久保留）");
   say("  候法：候「滚动停」——连 " + SPOT_STILL_N + " 帧 scrollY 不变；上限 " + SPOT_CAP_MS + " ms" + (process.env.R24A_SPOT_CAP_MS ? "（★ R24A_SPOT_CAP_MS 在设：按类反证之态，非门常态）" : ""));
-  for (const cs of [
+  say("  前置：每例先至 about:blank，再 goto " + origin + "/#/（新文档）；起手自检不合即门自错（exit 2）");
+  const ZD_CASES = [
     { n: "编年·事件", hash: "#/chronicle", js: 'pendingSpot={view:"chronicle",type:"event",eid:"E205"};setHash(null,"chronicle");', sel: '#chron-list [data-eid="E205"]' },
     { n: "编年·原文", hash: "#/chronicle", js: 'pendingSpot={view:"chronicle",type:"quote",eid:"E205",qid:"Q277"};setHash(null,"chronicle");', sel: '#chron-list [data-eid="E205"]' },
     { n: "时间线·事件（既有路径）", hash: "#/p/P_ZICHAN/timeline", js: 'pendingSpot={view:"timeline",type:"event",eid:"E195"};setHash("P_ZICHAN","timeline");', sel: '#timeline-list [data-eid="E195"]' },
-  ]) {
+  ];
+  let zdPrevSy = null;   // 前例之终位（起手自检③ 用）
+  /* 一例：新文档 → 起手自检 →（反证则注入空函数）→ eval 直达 → 候滚动停 → 量 */
+  const zdRun = async (cs, kill) => {
+    await p.goto("about:blank");
     await p.goto(origin + "/#/", { waitUntil: "load" }); await p.waitForTimeout(900);
+    const pre = await p.evaluate((kill) => {
+      const fresh = typeof window.__r24aZd === "undefined", y0 = scrollY;
+      let killed = false;
+      if (kill) { spotScrollInto = function () { }; killed = (spotScrollInto.toString().replace(/\s/g, "") === "function(){}"); }
+      return { fresh, y0, killed };
+    }, !!kill);
     const res = await p.evaluate(async ([js, sel, STILL_N, CAP_MS]) => {
+      window.__r24aZd = 1;   // 本文档之记：下一例若仍见之，即非新文档
       const trace = []; let still = 0, last = null, settled = false; const t0 = performance.now();
       // eslint-disable-next-line no-eval
       eval(js);
@@ -1259,13 +1286,47 @@ const STATE_HEX = { "齐": "#A5322A", "鲁": "#97561F", "郑": "#35706A", "晋":
       const r = d ? d.getBoundingClientRect() : null;
       return { max: Math.max(...trace), sy: Math.round(scrollY), y: r ? Math.round(r.y) : null,
                vh: innerHeight, inView: !!(r && r.y > -r.height && r.y < innerHeight), hash: location.hash,
-               settled, frames: trace.length, ms: Math.round(performance.now() - t0) };
+               settled, frames: trace.length, ms: Math.round(performance.now() - t0), first: trace[0],
+               firstMove: trace.find(v => v !== 0) ?? null, head: trace.slice(0, 4) };
     }, [cs.js, cs.sel, SPOT_STILL_N, SPOT_CAP_MS]);
-    say("  " + cs.n + "：" + JSON.stringify(res));
+    // 起手自检（门自身之前置；不合即 exit 2，不计为站之红）
+    const selfErr = [];
+    if (!pre.fresh) selfErr.push("非新文档（前例之记 __r24aZd 仍在）");
+    if (pre.y0 !== 0) selfErr.push("eval 前 scrollY＝" + pre.y0 + "≠0");
+    if (res.first !== 0) selfErr.push("首帧 scrollY＝" + res.first + "≠0");
+    // 旧前置之病形：第 0 帧为 0、次帧即跃至前例终位（scrollMem 复位）——故「非前例余位」断于首个非 0 之帧
+    if (zdPrevSy !== null && zdPrevSy > 0 && (res.first === zdPrevSy || res.firstMove === zdPrevSy)) selfErr.push("首动之帧即前例终位 " + zdPrevSy + "（前 4 帧 " + JSON.stringify(res.head) + "）");
+    if (kill && !pre.killed) selfErr.push("反证之注入未成（spotScrollInto 未为空）");
+    zdPrevSy = res.sy;
+    return { res, pre, selfErr };
+  };
+  for (const cs of ZD_CASES) {
+    const { res, pre, selfErr } = await zdRun(cs, false);
+    say("  " + cs.n + "：起手 " + JSON.stringify(pre) + "；" + JSON.stringify(res));
+    if (selfErr.length) { GATE_ERR++; say("  [FAIL] 〔门自检〕" + cs.n + "：起手自检不合——" + selfErr.join("；") + "（本门自身出错，exit 2）"); }
     OK(res.settled, cs.n + "：滚动已停（连 " + SPOT_STILL_N + " 帧 scrollY 不变；历 " + res.frames + " 帧、" + res.ms + " ms）"
        + (res.settled ? "" : "——★ 未停：逾上限 " + SPOT_CAP_MS + " ms 仍在动，下条之量取于动中"));
     OK(res.max > 0 && res.inView,
        cs.n + "：直达后确已滚动到位（scrollY 峰值 " + res.max + "，目标 y=" + res.y + " 落在视口 " + res.vh + " 内）");
+  }
+  // 按类反证：spotScrollInto 为空，三例之判（同上，一字不变）俱须红；不红即门自错（exit 2）
+  {
+    let zdRed = 0;
+    for (const cs of ZD_CASES) {
+      const { res, pre, selfErr } = await zdRun(cs, true);
+      const red = !(res.max > 0 && res.inView);
+      if (red) zdRed++;
+      say("  〔按类反证〕spotScrollInto 为空 · " + cs.n + "：起手 " + JSON.stringify(pre) + "；峰值 " + res.max + "，目标 y=" + res.y + "，入视口 " + res.inView
+          + " → " + (red ? "当场红" : "★ 不红"));
+      if (selfErr.length) { GATE_ERR++; say("  [FAIL] 〔门自检〕反证 · " + cs.n + "：起手自检不合——" + selfErr.join("；") + "（本门自身出错，exit 2）"); }
+    }
+    say("  〔按类反证〕三例红 " + zdRed + "／" + ZD_CASES.length);
+    if (zdRed !== ZD_CASES.length) { GATE_ERR++; say("  [FAIL] 〔门自检〕直达滚动之按类反证未俱红（" + zdRed + "／" + ZD_CASES.length + "）——判据空转（本门自身出错，exit 2）"); }
+    // 撤：复至 about:blank 再入 /#/，新文档不留注入
+    await p.goto("about:blank");
+    await p.goto(origin + "/#/", { waitUntil: "load" }); await p.waitForTimeout(900);
+    const restored = await p.evaluate(() => spotScrollInto.toString().replace(/\s/g, "") !== "function(){}");
+    OK(restored, "反证撤后新文档之 spotScrollInto 为站之原函数（注入不留）");
   }
 
   // ---------- 13) r26「论对」图标实装门（第 17 类补齐）----------
